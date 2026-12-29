@@ -39,7 +39,13 @@ async function read(path: string) {
     throw e;
   }
 }
-export async function chats(s: Session, c?: string, operator = false) {
+export async function chats(
+  s: Session,
+  c?: string,
+  operator = false,
+  ledger = false,
+) {
+  if (c) assertOk(z.uuid().safeParse(c).success, "Invalid conversation.");
   if (operator) assertOk(s.operator, "Operator access required.");
   if (!s.db) {
     const dir = root + s.owner + "/";
@@ -52,14 +58,48 @@ export async function chats(s: Session, c?: string, operator = false) {
   }
   let query = (operator ? service() : s.db)
     .from("conversations")
-    .select("body")
+    .select(ledger ? "body,usage_events(event)" : "body")
     .order("updated_at", { ascending: false })
     .limit(operator ? 500 : 100);
   if (!operator) query = query.eq("owner_user_id", s.owner);
   if (c) query = query.eq("id", c);
   const { data, error } = await query;
   assertOk(!error && data, "History unavailable. Check database setup.");
-  return data.map((r) => r.body as Chat);
+  return data.map((row) => {
+    const { body, usage_events } = row as unknown as {
+      body: Chat;
+      usage_events?: { event: Usage }[];
+    };
+    if (!ledger || !usage_events) return body;
+    // Include billed attempts even if a function died before writing its conversation projection.
+    const attempts = Map.groupBy(
+      usage_events.map((e) => e.event),
+      (e) => e.run,
+    );
+    for (const t of body.turns) {
+      if (attempts.has(t.key)) {
+        t.usage = attempts.get(t.key)!;
+        attempts.delete(t.key);
+      }
+    }
+    for (const [key, events] of attempts) {
+      const first = events[0];
+      if (Date.parse(first.at) > Date.now() - 115000) continue;
+      body.turns.push({
+        key,
+        id: first.message,
+        user: "Interrupted request",
+        text: "No response persisted",
+        error: true,
+        kind: "chat",
+        at: first.at,
+        category: "Other",
+        steps: events.map((e) => ({ name: e.stage, ms: e.ms, error: true })),
+        usage: events,
+      });
+    }
+    return body;
+  });
 }
 export async function upload(s: Session, object: string) {
   assertOk(s.db, "Storage requires a guest session.");
@@ -87,7 +127,7 @@ export async function cleanup(s: Session, all = false) {
   const { data, error } = await storage.list(s.owner, { limit: 1000 });
   assertOk(!error && data, "Storage cleanup unavailable.");
   const stale = data.filter(
-    (f) => all || Date.parse(f.created_at || '') < Date.now() - 3600000,
+    (f) => all || Date.parse(f.created_at || "") < Date.now() - 3600000,
   );
   if (stale.length) {
     const res = await storage.remove(stale.map((f) => s.owner + "/" + f.name));
@@ -134,16 +174,14 @@ export async function operate(
   }
   async function record(event: Usage) {
     if (!admin) return;
-    const { error } = await admin
-      .from("usage_events")
-      .upsert({
-        run: a.key,
-        conversation: a.conversation,
-        owner_user_id: s.owner,
-        stage: event.stage,
-        attempt: event.attempt,
-        event,
-      });
+    const { error } = await admin.from("usage_events").upsert({
+      run: a.key,
+      conversation: a.conversation,
+      owner_user_id: s.owner,
+      stage: event.stage,
+      attempt: event.attempt,
+      event,
+    });
     assertOk(!error, "Usage ledger unavailable.");
   }
   const run = new Run(a.key, a.conversation, id(), record, async (stage) => {

@@ -25,7 +25,7 @@ export function safeURL(raw: string) {
     if (
       u.username ||
       u.password ||
-      /^(?:localhost|127\.|0\.|10\.|192\.168\.|169\.254\.|\[|api\.alumnx\.com)/i.test(
+      /^(?:localhost|127\.|0\.|10\.|192\.168\.|169\.254\.|\[)/i.test(
         u.hostname,
       ) ||
       /\/mcp(?:\/|\?|$)/i.test(u.pathname)
@@ -72,6 +72,7 @@ function unpack(data: unknown, depth = 0): Record<string, unknown>[] {
   assertOk(data && typeof data === "object", "Invalid job result.");
   const r = data as Record<string, unknown>;
   if (r.type === "text") return unpack(r.text, depth + 1);
+  if (r.title || r.job_title || r.jobTitle) return [r];
   for (const key of ["jobs", "results", "data", "items", "matches", "content"])
     if (r[key] != null) return unpack(r[key], depth + 1);
   return [r];

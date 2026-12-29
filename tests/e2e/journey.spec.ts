@@ -18,24 +18,31 @@ for (const ext of ["pdf", "docx"])
   test(
     "private " + ext + " review, search, rerank and delete",
     async ({ page }) => {
+      if (ext === "docx")
+        await page.setViewportSize({ width: 390, height: 844 });
       await start(page);
-      await page
-        .getByLabel("Resume file")
-        .setInputFiles({
-          name: "Fictional." + ext,
-          mimeType:
-            ext === "pdf"
-              ? "application/pdf"
-              : "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-          buffer: ext === "pdf" ? await makePDF() : await makeWord(),
-        });
+      await page.getByLabel("Resume file").setInputFiles({
+        name: "Fictional." + ext,
+        mimeType:
+          ext === "pdf"
+            ? "application/pdf"
+            : "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        buffer: ext === "pdf" ? await makePDF() : await makeWord(),
+      });
       await page.getByText("Analyze resume").click();
       await expect(page.getByText("Review resume evidence")).toBeVisible();
       await expect(
         page.locator(".fact").filter({ hasText: "Python" }).first(),
       ).toBeVisible();
-      await page.getByText("Find matches").click();
+      if (ext === "pdf") {
+        await page.getByLabel("Add a missing skill").fill("Kubernetes");
+        await page.getByText("Apply corrections").press("Enter");
+        await expect(page.getByText(/User confirmation/)).toBeVisible();
+      }
+      await page.getByText("Find matches").press("Enter");
       await expect(page.locator(".job").first()).toBeVisible();
+      const pool = await page.locator(".job h3").allTextContents();
+      const snapshot = await page.locator(".matches small").first().innerText();
       if (live)
         await expect(page.getByText("Open listing").first()).toBeVisible();
       await page.getByText("Why this match?").first().click();
@@ -46,6 +53,14 @@ for (const ext of ["pdf", "docx"])
       await page.getByLabel("Work mode").selectOption("Remote");
       await page.getByText("Save preferences").click();
       await expect(page.getByText(/Reranked the same/)).toBeVisible();
+      const reordered = await page.locator(".job h3").allTextContents();
+      expect(await page.locator(".matches small").first().innerText()).toEqual(
+        snapshot,
+      );
+      const titles = (a: string[]) =>
+        a.map((t) => t.replace(/^#\d+ /, "")).sort();
+      expect(titles(reordered)).toEqual(titles(pool));
+      if (!live) expect(reordered).not.toEqual(pool);
       await page.reload();
       await expect(page.getByText(/Reranked the same/)).toBeVisible();
       await page.getByLabel("What I remember").click();

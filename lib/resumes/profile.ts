@@ -233,11 +233,12 @@ export function correct(
     "Check the selected facts and remove private details.",
   );
   const facts = p.facts.filter((f) => !remove.includes(f.id));
+  if (add) assertOk(skills(add).length <= 1, "Add one skill at a time.");
   if (add)
     facts.push({
       id: id(),
       kind: "skill",
-      value: add,
+      value: skills(add).length === 1 ? skills(add)[0] : add,
       label: "User confirmation",
       quote: add,
       document: message,

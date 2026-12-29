@@ -43,7 +43,12 @@ export function requirements(j: Job): Candidate {
     if (degree)
       requirements.push({ name: degree[0], quote, preferred, kind: "degree" });
   }
-  const years = text.match(/\b(\d{1,2})\+?\s*(?:years?|yrs?)\b[^.\n;]*/i);
+  const yearClause = text
+    .split(/[\n;]|\. /)
+    .find((line) => /\d\+?\s*(?:years?|yrs?)\b/i.test(line));
+  const years = yearClause?.match(
+    /\b(\d{1,2})(?:\s*[-–]\s*\d{1,2})?\+?\s*(?:years?|yrs?)\b/i,
+  );
   const modes = new Set(
     [...text.toLowerCase().matchAll(/\b(remote|on[- ]?site|hybrid)\b/g)].map(
       (m) => m[1].replace(/[- ]/, ""),
@@ -52,12 +57,19 @@ export function requirements(j: Job): Candidate {
   return {
     ...j,
     requirements,
-    work: modes.size === 1 ? [...modes][0] : "",
+    work:
+      modes.size === 1 &&
+      !/(no|not|without)\s+(remote|hybrid|on[- ]?site)/i.test(text)
+        ? [...modes][0]
+        : "",
     years:
-      years && !negative(years[0]) && !/preferred|up to/i.test(text)
+      years &&
+      yearClause &&
+      !negative(yearClause) &&
+      !/preferred|up to|optional|founded|since/i.test(yearClause)
         ? Number(years[1])
         : null,
-    yearClause: years?.[0],
+    yearClause,
     timing: text.match(/\b(immediate(?: joining)?|start date[^\n;]*)/i)?.[0],
     level: j.title.match(/junior|senior|entry.level|intern|lead/i)?.[0],
     contract: text.match(/\b(full.time|part.time|contract|internship)\b/i)?.[0],
@@ -69,13 +81,11 @@ export async function prepare(run: Run, jobs: Job[], offline: boolean) {
     const output = await run.ask(
       "job_normalize_match",
       "Extract the most important explicit tasks and required or preferred technical skills. Use exact quote and literal skill or task name within it. Exclude negations, responsibilities of other roles and unstated requirements. Up to three per listing.",
-      jobs
-        .slice(0, 15)
-        .map((j, index) => ({
-          index,
-          title: j.title,
-          text: j.description.slice(0, 950),
-        })),
+      jobs.slice(0, 15).map((j, index) => ({
+        index,
+        title: j.title,
+        text: j.description.slice(0, 950),
+      })),
       z.object({
         items: z
           .array(
@@ -104,7 +114,7 @@ export async function prepare(run: Run, jobs: Job[], offline: boolean) {
       )
         continue;
       const line = j.description.split("\n").find((x) => x.includes(r.quote));
-      if (line && !negative(line))
+      if (line && !negative(line) && line.length <= 800)
         j.requirements.push({ ...r, quote: line.slice(0, 800) });
     }
   }

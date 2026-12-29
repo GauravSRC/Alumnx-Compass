@@ -89,13 +89,30 @@ export async function turn(
     if (a.kind === "forget") {
       delete c.profile;
       resetMatches(c);
-      c.turns = c.turns.filter(
-        (t) =>
+      c.turns = c.turns.flatMap((t) => {
+        if (
           !t.profile &&
           !t.search &&
           t.kind !== "upload" &&
-          t.kind !== "correct",
-      );
+          t.kind !== "correct"
+        )
+          return [t];
+        if (!t.usage.length) return [];
+        const { id, key, kind, at, category, steps, usage } = t;
+        return [
+          {
+            id,
+            key,
+            kind,
+            at,
+            category,
+            steps,
+            usage,
+            user: "Removed resume activity",
+            text: "Private details deleted. Usage receipt retained.",
+          },
+        ];
+      });
       c.title = c.turns[0]?.user.slice(0, 55) || "New conversation";
     }
     return;
@@ -214,7 +231,8 @@ export async function turn(
       t.tone = {
         ...plan.sentiment,
         scope: t.id,
-        model: s.local ? "Fixture rules v1" : config().GEMINI_MODEL,
+        model:
+          s.local || unsafe.test(q) ? "Local rules v1" : config().GEMINI_MODEL,
       };
       t.category = plan.category;
       search = plan.route !== "kb" && !unsafe.test(q);
@@ -245,6 +263,7 @@ export async function turn(
       }
       const extra =
         keyword ||
+        c.search?.keyword ||
         profile?.facts.find(
           (f) => f.kind === "skill" && f.strength === "demonstrated",
         )?.value;
@@ -262,7 +281,11 @@ export async function turn(
       const results = s.local
         ? [{ name: "fixture", data: jobs }]
         : (await portal(run, requests)).results;
-      const { jobs: raw, duplicates, invalid } = normalizeJobs(results);
+      const {
+        jobs: raw,
+        duplicates,
+        invalid,
+      } = await run.step("job_normalize", async () => normalizeJobs(results));
       const pool = await prepare(run, raw, s.local);
       if (!pool.length) {
         t.text += "\nNo listings returned. Try another keyword.";
@@ -277,6 +300,7 @@ export async function turn(
           duplicates,
           invalid,
           config: ranking.version,
+          keyword: extra,
           preferences: c.prefs,
           previous: [],
         };

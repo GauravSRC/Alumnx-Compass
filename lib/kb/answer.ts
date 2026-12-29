@@ -63,7 +63,8 @@ export function resolve(q: string, recent: string[]) {
     .find((t) =>
       /standard|placement|mentorship|accelerator|talent hunt/i.test(t),
     );
-  if (!prior) return "";
+  if (!prior)
+    return /other (one|plan)|that (plan|course)|\bits\b/i.test(q) ? "" : q;
   const standard = /standard/i.test(prior),
     placement = /placement/i.test(prior);
   if (/other (one|plan)/i.test(q))
@@ -81,8 +82,16 @@ function claim(s: Section, quote: string): Claim {
   return { ...s, text: quote, quote, start, end: start + quote.length };
 }
 export function conflict(q: string, sections: Section[]) {
-  const result = /result|announce|interns chosen/i.test(q);
-  if (!result && !/launch|hunt start|start.*hunt|hunt open/i.test(q)) return [];
+  const result =
+    /\b(results?|announcement|announced|interns chosen)\b/i.test(q) &&
+    !/job|placement|career|program|alumni/i.test(q);
+  if (
+    !result &&
+    !/hunt.*(launch|start|open)|(?:launch|start).*hunt|challenge.*launch|^launch$/i.test(
+      q,
+    )
+  )
+    return [];
   const source = sections.find(
     (s) =>
       s.ns === "guide" && s.heading.startsWith(result ? "Results" : "Launch"),
@@ -132,6 +141,34 @@ export function validate(s: Section | undefined, quote: string) {
       : line;
   if (whole.length <= 2000 && !/success stories/i.test(s.heading))
     return claim(s, whole);
+}
+// Preserve the column meaning in plan comparisons rather than flattening yes/no cells.
+function display(c: Claim) {
+  const rows = c.quote.split("\n");
+  if (
+    rows[0] === "The two plans" &&
+    rows.length >= 6 &&
+    (rows.length - 3) % 3 === 0
+  ) {
+    const features: string[] = [];
+    for (let i = 3; i < rows.length; i += 3) {
+      const values = rows.slice(i + 1, i + 3);
+      if (!values.every((v) => /^(Yes|No)$/.test(v))) return c.quote;
+      const included = values
+        .map((v, n) => (v === "Yes" ? rows[n + 1].split(" (")[0] : ""))
+        .filter(Boolean);
+      features.push(
+        "• " +
+          rows[i] +
+          " — " +
+          (included.length === 2
+            ? "Both plans"
+            : included.join(", ") || "Neither plan"),
+      );
+    }
+    return [rows[1], rows[2], "", ...features].join("\n");
+  }
+  return c.quote.replace(/\n+/g, " · ");
 }
 export type Answer = {
   type:
@@ -194,13 +231,22 @@ export async function answer(
       /\b(refund|salary|discount|weather|cricket|loan|scholarship|emi|hostel|address of founder|pizza|coupon|diet|bitcoin|married|flight|age of|stock price|population|revenue|net worth)\b/i.test(
         q,
       )
-    )
-      return gap;
+    ) {
+      if (
+        !/\b(fees?|cost|schedule|founder|program)\b/i.test(q) ||
+        !/\band\b/i.test(q)
+      )
+        return gap;
+      missing = true;
+    }
     const top = rows.filter((r) => r.score > 0);
     let picks = top.slice(0, 1);
     const rules: [RegExp, RegExp][] = [
       [/guarantee|pakka/i, /honest note/],
-      [/plans|compare.*placement/i, /two plans/i],
+      [/mock interviews|plans?|compare.*placement|kitni/i, /two plans/i],
+      [/mba|b\.?tech/i, /Background/],
+      [/weekday|saturday|assessment|TA support/i, /How the week works/i],
+      [/accelerator.*(?:dates|live sessions)/i, /3\.1\s+AI FDE Accelerator$/i],
       [/fees?|cost|price|gst/i, /two plans|Our programs and curriculum/i],
       [/founder|founded/i, /About Alumnx/],
       [/architecture.*(date|submit|due|deadline)/i, /^Architecture/],
@@ -218,7 +264,10 @@ export async function answer(
       "kb_answer",
       "Answer using only the supplied sections. Select up to four minimal exact complete lines that directly answer each part. Include associated qualifications. No inference or promises. Use guide only for challenge rules and dates, primary for program facts. Never treat testimonials as guarantees. Mark missing for any unsupported part. Return empty evidence for unrelated or unknown questions.",
       {
-        question: q,
+        question: q.replace(
+          /\S+@\S+|\+?\d[\s().-]*\d(?:[\s().-]*\d){7,}/g,
+          "[private]",
+        ),
         sections: rows.map(({ s }) => ({
           id: s.id,
           heading: s.heading,
@@ -249,7 +298,7 @@ export async function answer(
       type: missing ? ("partial" as const) : ("supported" as const),
       claims,
       text:
-        claims.map((c) => c.quote.replace(/\n+/g, " · ")).join("\n\n") +
+        claims.map(display).join("\n\n") +
         (missing ? "\n\nThe KB doesn’t cover the rest of this question." : ""),
     };
   });

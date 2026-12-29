@@ -252,7 +252,7 @@ export default function Compass() {
     }
   }
   function reset() {
-    if (!busy) {
+    if (!busy && chat) {
       view("Chat");
       setChat(fresh(id()));
       write("");
@@ -317,7 +317,16 @@ export default function Compass() {
       }
       const info = (await request("", form || a, ctrl.signal)) as Info;
       accept(info);
-      if (data.kind === "chat") write("");
+      if (
+        data.kind === "forget" ||
+        data.kind === "delete" ||
+        data.kind === "upload"
+      ) {
+        inspect(undefined);
+        selectFile(undefined);
+      }
+      if (data.kind === "chat")
+        write((current) => (current.trim() === data.text ? "" : current));
       const last = info.chat?.turns.at(-1);
       if (last?.key === key && last.error)
         retry.current = () => send(data, file);
@@ -469,7 +478,7 @@ export default function Compass() {
         "app " + (light ? "light " : "") + (collapsed ? "collapsed" : "")
       }
     >
-      <aside>{rail}</aside>
+      {chat && <aside>{rail}</aside>}
       <main>
         <header>
           <div className="actions">
@@ -524,10 +533,27 @@ export default function Compass() {
             <Emblem />
             <h1>{mode === "setup" ? "Setup needed" : "Opening Compass…"}</h1>
             {mode === "setup" && (
-              <p>
-                Run npm run setup:live after adding environment settings, or use
-                fixture mode locally.
-              </p>
+              <>
+                <p>
+                  Live chat needs the project owner’s connection settings. The
+                  local fixture works without credentials.
+                </p>
+                <div className="actions">
+                  <a
+                    className="link"
+                    href="https://github.com/GauravSRC/Alumnx-Compass/blob/main/docs/MANUAL_ACTIONS.md"
+                  >
+                    Setup instructions <ArrowUpRight />
+                  </a>
+                  <a
+                    className="link"
+                    href="https://github.com/GauravSRC/Alumnx-Compass/blob/main/docs/ALUMNX_COMPASS_ARCHITECTURE.pdf"
+                  >
+                    View architecture <ArrowUpRight />
+                  </a>
+                </div>
+                <small>Talent Hunt submission by Gaurav Singh</small>
+              </>
             )}
           </div>
         ) : screen === "Chat" ? (

@@ -73,6 +73,7 @@ export type Search = {
   profile: string;
   at: string;
   config: string;
+  keyword?: string;
   pool: Candidate[];
   duplicates: number;
   invalid: number;

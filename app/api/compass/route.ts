@@ -44,10 +44,11 @@ export async function GET(req: Request) {
         to = date.parse(p.get("to") || "");
       assertOk(!to || from <= to, "Check your date range.");
       return Response.json(
-        insights(await chats(s, c, operator), from, to, operator),
+        insights(await chats(s, c, operator, true), from, to, operator),
       );
     }
-    if (!c) await cleanup(s);
+    if (!c && req.headers.get("sec-fetch-site") === "same-origin")
+      await cleanup(s);
     const all = await chats(s, c);
     if (c) assertOk(all.length, "Conversation unavailable.");
     return Response.json({
