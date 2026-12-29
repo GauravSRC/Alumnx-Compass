@@ -1,0 +1,254 @@
+[
+  {
+    "id": 1,
+    "role": "Frontend Developer",
+    "a": "React",
+    "b": "CSS",
+    "wrong": "Java",
+    "mode": "Remote",
+    "split": "dev",
+    "grades": [
+      0,
+      0,
+      1,
+      0,
+      3,
+      2,
+      1,
+      0,
+      2,
+      1
+    ]
+  },
+  {
+    "id": 2,
+    "role": "Backend Engineer",
+    "a": "Python",
+    "b": "PostgreSQL",
+    "wrong": "JavaScript",
+    "mode": "Onsite",
+    "split": "dev",
+    "grades": [
+      0,
+      0,
+      1,
+      0,
+      3,
+      2,
+      1,
+      0,
+      2,
+      1
+    ]
+  },
+  {
+    "id": 3,
+    "role": "Data Analyst",
+    "a": "SQL",
+    "b": "Tableau",
+    "wrong": "Docker",
+    "mode": "Hybrid",
+    "split": "dev",
+    "grades": [
+      0,
+      0,
+      1,
+      0,
+      3,
+      2,
+      1,
+      0,
+      2,
+      1
+    ]
+  },
+  {
+    "id": 4,
+    "role": "ML Engineer",
+    "a": "PyTorch",
+    "b": "Python",
+    "wrong": "Excel",
+    "mode": "Remote",
+    "split": "dev",
+    "grades": [
+      0,
+      0,
+      1,
+      0,
+      3,
+      2,
+      1,
+      0,
+      2,
+      1
+    ]
+  },
+  {
+    "id": 5,
+    "role": "Cloud Engineer",
+    "a": "AWS",
+    "b": "Docker",
+    "wrong": "React",
+    "mode": "Onsite",
+    "split": "dev",
+    "grades": [
+      0,
+      0,
+      1,
+      0,
+      3,
+      2,
+      1,
+      0,
+      2,
+      1
+    ]
+  },
+  {
+    "id": 6,
+    "role": "Web Developer",
+    "a": "JavaScript",
+    "b": "HTML",
+    "wrong": "Java",
+    "mode": "Remote",
+    "split": "dev",
+    "grades": [
+      0,
+      0,
+      1,
+      0,
+      3,
+      2,
+      1,
+      0,
+      2,
+      1
+    ]
+  },
+  {
+    "id": 7,
+    "role": "DevOps Engineer",
+    "a": "Kubernetes",
+    "b": "Linux",
+    "wrong": "Figma",
+    "mode": "Hybrid",
+    "split": "held",
+    "grades": [
+      0,
+      0,
+      1,
+      0,
+      3,
+      2,
+      1,
+      0,
+      2,
+      1
+    ]
+  },
+  {
+    "id": 8,
+    "role": "Java Developer",
+    "a": "Java",
+    "b": "Spring",
+    "wrong": "JavaScript",
+    "mode": "Remote",
+    "split": "held",
+    "grades": [
+      0,
+      0,
+      1,
+      0,
+      3,
+      2,
+      1,
+      0,
+      2,
+      1
+    ]
+  },
+  {
+    "id": 9,
+    "role": "AI Engineer",
+    "a": "RAG",
+    "b": "MCP",
+    "wrong": "CSS",
+    "mode": "Onsite",
+    "split": "held",
+    "grades": [
+      0,
+      0,
+      1,
+      0,
+      3,
+      2,
+      1,
+      0,
+      2,
+      1
+    ]
+  },
+  {
+    "id": 10,
+    "role": "Product Designer",
+    "a": "Figma",
+    "b": "CSS",
+    "wrong": "Rust",
+    "mode": "Remote",
+    "split": "held",
+    "grades": [
+      0,
+      0,
+      1,
+      0,
+      3,
+      2,
+      1,
+      0,
+      2,
+      1
+    ]
+  },
+  {
+    "id": 11,
+    "role": "Data Engineer",
+    "a": "Spark",
+    "b": "SQL",
+    "wrong": "React",
+    "mode": "Hybrid",
+    "split": "held",
+    "grades": [
+      0,
+      0,
+      1,
+      0,
+      3,
+      2,
+      1,
+      0,
+      2,
+      1
+    ]
+  },
+  {
+    "id": 12,
+    "role": "Systems Engineer",
+    "a": "Rust",
+    "b": "Linux",
+    "wrong": "Java",
+    "mode": "Onsite",
+    "split": "held",
+    "grades": [
+      0,
+      0,
+      1,
+      0,
+      3,
+      2,
+      1,
+      0,
+      2,
+      1
+    ]
+  }
+]
