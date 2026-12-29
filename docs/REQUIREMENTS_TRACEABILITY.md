@@ -11,7 +11,7 @@
 | 3 · usage by query, conversation and stage | lib/ai, components/Details.tsx | tests/integration/providers.test.ts, real usage pending |
 | 4–5 · chat, PDF and Word | components/Compass.tsx, lib/resumes | tests/e2e/journey.spec.ts covers generated PDF and DOCX |
 | 4–5, 10–12 · backend MCP discovery, two tools and exact links | lib/mcp | tests/integration/providers.test.ts, npm run mcp:inspect pending |
-| 5 · added ranking logic | lib/matching/rank.ts | fictional families in scripts/eval.ts, live judgment pending |
+| 5 · added ranking logic | lib/matching/rank.ts | fictional families in scripts/eval.ts, npm run jobs:freeze and jobs:judge pending |
 | 5–7 · categories, feedback, conversation sentiment and costs | lib/analytics.ts, lib/agent/turn.ts | tests/unit/contracts.test.ts and browser feedback revisions |
 | 6 · explicit Happy, Neutral, Not happy | lib/agent/state.ts, components/Details.tsx | tests/e2e/journey.spec.ts |
 | 7 · mobile chat experience | app/styles.css | reduced motion, 360, 390, 768 and 1366 browser tests |

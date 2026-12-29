@@ -59,6 +59,8 @@
     "verify:deployed": "tsx scripts/cli.ts verify:deployed",
     "handoff": "tsx scripts/cli.ts handoff",
     "diagram:render": "tsx scripts/cli.ts diagram:render",
+    "jobs:freeze": "tsx scripts/cli.ts jobs:freeze",
+    "jobs:judge": "tsx scripts/cli.ts jobs:judge",
     "fixtures": "tsx scripts/cli.ts fixtures"
   }
 }

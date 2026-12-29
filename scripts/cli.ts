@@ -35,6 +35,7 @@ const dirty = !!git("status", "--porcelain");
 const file = dir + task.replaceAll(":", "-") + ".json";
 const live =
   [
+    "jobs:freeze",
     "test:rls",
     "doctor:live",
     "setup:live",
@@ -121,6 +122,10 @@ function scan() {
 }
 async function main(): Promise<unknown> {
   switch (task) {
+    case "jobs:freeze":
+      return (await import("./judge")).freeze();
+    case "jobs:judge":
+      return (await import("./judge")).review(opt("pool"));
     case "fixtures":
       await fixtures();
       return { files: ["Fictional.pdf", "Fictional.docx"] };
@@ -184,12 +189,27 @@ async function main(): Promise<unknown> {
         raw && /^https:\/\/[a-z0-9.-]+$/i.test(raw),
         "Pass --base-url https://YOUR-APP.vercel.app without a trailing slash.",
       );
-      const info = await (
-        await fetch(raw + "/api/health", {
-          redirect: "error",
+      const health = async () => {
+        const res = await fetch(raw + "/api/health", {
+          redirect: "manual",
           signal: AbortSignal.timeout(30000),
-        })
-      ).json();
+          cache: "no-store",
+        });
+        assertOk(
+          res.headers.get("content-type")?.includes("application/json"),
+          "Public health check failed. Check deployment protection and URL.",
+        );
+        return res.json();
+      };
+      const info = await health();
+      const warm = await health();
+      assertOk(
+        info.mode === warm.mode &&
+          info.sha === warm.sha &&
+          info.hash === warm.hash,
+        "Inconsistent deployment or KB version across probes.",
+      );
+      checks.consecutiveHealthReads = 2;
       checks.health = { mode: info.mode, sha: info.sha, hash: info.hash };
       assertOk(
         info.sha === sha &&
@@ -221,6 +241,10 @@ async function main(): Promise<unknown> {
         });
       checks.bundle = scan();
       assertOk(!dirty, "Commit changes before release.");
+      assertOk(
+        process.env.APP_MODE === "live",
+        "Live release blocked. Set APP_MODE=live and the five service credentials. Run npm run setup:live.",
+      );
       config();
       run("doctor:live");
       run("eval:live");

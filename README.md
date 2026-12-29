@@ -41,7 +41,7 @@ npm run kb:sync -- --local
 npm run eval:offline
 ```
 
-The local suite passed 13 contracts and 7 browser journeys. The strict deterministic KB comparison passed 57/70 cases for both methods. Lexical retrieval included the designated passage in 60/61 positive or partial cases. Six held fictional families produced nDCG@5 of 0.962 for the matcher versus 0.570 for overlap. These are synthetic checks with shared scenario structure. Gemini quality, true Jobs relevance, hosted isolation, real cost and live latency are unmeasured. See the [revision-specific report](artifacts/public/offline.json).
+The local suite passed 14 contracts and 7 browser journeys. The strict deterministic KB comparison passed 57/70 cases for both methods. Lexical retrieval included the designated passage in 60/61 positive or partial cases. Six held fictional families produced nDCG@5 of 0.962 for the matcher versus 0.570 for overlap. These are synthetic checks with shared scenario structure. Gemini quality, true Jobs relevance, hosted isolation, real cost and live latency are unmeasured. See the [revision-specific report](artifacts/public/offline.json).
 
 ## Deploy and operate
 

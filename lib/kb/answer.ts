@@ -139,7 +139,10 @@ export function validate(s: Section | undefined, quote: string) {
     /₹|^Yes$|^No$|^\d|IST|GST/m.test(line) || s.heading.includes("plans")
       ? s.text
       : line;
-  if (whole.length <= 2000 && !/success stories/i.test(s.heading))
+  if (
+    whole.length <= 2000 &&
+    (!/success stories/i.test(s.heading) || /individual outcomes/i.test(whole))
+  )
     return claim(s, whole);
 }
 // Preserve the column meaning in plan comparisons rather than flattening yes/no cells.
