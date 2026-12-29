@@ -1,0 +1,16 @@
+{
+  "version": "2026-12-29.standard.text",
+  "currency": "USD",
+  "method": "generateContent standard text per million, output includes thoughts",
+  "source": "https://ai.google.dev/gemini-api/docs/pricing",
+  "retrieved": "2026-12-29",
+  "effective": null,
+  "rates": {
+    "gemini-3.1-flash-lite": {
+      "input": 0.25,
+      "cached": 0.025,
+      "output": 1.5,
+      "tier": "all supported contexts"
+    }
+  }
+}

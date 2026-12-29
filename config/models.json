@@ -1,0 +1,9 @@
+{
+  "maxCalls": 4,
+  "maxInput": 60000,
+  "maxOutput": 3200,
+  "deadlineMs": 102000,
+  "providerMs": 24000,
+  "mcpMs": 15000,
+  "promptVersion": "2026-12-v1"
+}
