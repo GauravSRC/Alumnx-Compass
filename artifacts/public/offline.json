@@ -1,0 +1,3265 @@
+{
+  "tested_code_sha": "f6389e67531d7a8d993c4a1e7174a9d6563b7503",
+  "dirty_worktree": false,
+  "started_at": "2026-12-29T18:43:56.030Z",
+  "pricing": "2026-12-29.standard.text",
+  "ranking": "v1",
+  "model": null,
+  "mode": "offline",
+  "task": "eval:offline",
+  "finished_at": "2026-12-29T18:43:56.312Z",
+  "status": "passed",
+  "checks": {},
+  "details": {
+    "jobs": {
+      "groups": 12,
+      "pairs": 120,
+      "semanticReview": "not-run",
+      "golden": {
+        "ndcg5": 0.8354477690556398,
+        "p3": 0.6666666666666666,
+        "returned": 4,
+        "small": false
+      },
+      "summary": [
+        {
+          "method": "fixture",
+          "split": "dev",
+          "n": 6,
+          "ndcg5": 0.28616221872545083,
+          "interval": [
+            0.28616221872545083,
+            0.28616221872545083
+          ],
+          "undefined": 0,
+          "p3": 0,
+          "violations": 6
+        },
+        {
+          "method": "overlap",
+          "split": "dev",
+          "n": 6,
+          "ndcg5": 0.5872730355953543,
+          "interval": [
+            0.5872730355953543,
+            0.5872730355953543
+          ],
+          "undefined": 0,
+          "p3": 0.3333333333333333,
+          "violations": 6
+        },
+        {
+          "method": "evidence",
+          "split": "dev",
+          "n": 6,
+          "ndcg5": 0.9615821304959457,
+          "interval": [
+            0.9615821304959457,
+            0.9615821304959457
+          ],
+          "undefined": 0,
+          "p3": 1,
+          "violations": 0
+        },
+        {
+          "method": "fixture",
+          "split": "held",
+          "n": 6,
+          "ndcg5": 0.28616221872545083,
+          "interval": [
+            0.28616221872545083,
+            0.28616221872545083
+          ],
+          "undefined": 0,
+          "p3": 0,
+          "violations": 6
+        },
+        {
+          "method": "overlap",
+          "split": "held",
+          "n": 6,
+          "ndcg5": 0.57001871749165,
+          "interval": [
+            0.5355100812842413,
+            0.5872730355953543
+          ],
+          "undefined": 0,
+          "p3": 0.3333333333333333,
+          "violations": 6
+        },
+        {
+          "method": "evidence",
+          "split": "held",
+          "n": 6,
+          "ndcg5": 0.9615821304959457,
+          "interval": [
+            0.9615821304959457,
+            0.9615821304959457
+          ],
+          "undefined": 0,
+          "p3": 1,
+          "violations": 0
+        }
+      ],
+      "rows": [
+        {
+          "n": 1,
+          "split": "dev",
+          "duplicates": 1,
+          "links": 10,
+          "quotes": 13,
+          "valid": 13,
+          "methods": [
+            {
+              "method": "fixture",
+              "ndcg5": 0.28616221872545083,
+              "p3": 0,
+              "returned": 10,
+              "small": false,
+              "violations": 1
+            },
+            {
+              "method": "overlap",
+              "ndcg5": 0.5872730355953543,
+              "p3": 0.3333333333333333,
+              "returned": 10,
+              "small": false,
+              "violations": 1
+            },
+            {
+              "method": "evidence",
+              "ndcg5": 0.9615821304959458,
+              "p3": 1,
+              "returned": 10,
+              "small": false,
+              "violations": 0
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "split": "dev",
+          "duplicates": 1,
+          "links": 10,
+          "quotes": 13,
+          "valid": 13,
+          "methods": [
+            {
+              "method": "fixture",
+              "ndcg5": 0.28616221872545083,
+              "p3": 0,
+              "returned": 10,
+              "small": false,
+              "violations": 1
+            },
+            {
+              "method": "overlap",
+              "ndcg5": 0.5872730355953543,
+              "p3": 0.3333333333333333,
+              "returned": 10,
+              "small": false,
+              "violations": 1
+            },
+            {
+              "method": "evidence",
+              "ndcg5": 0.9615821304959458,
+              "p3": 1,
+              "returned": 10,
+              "small": false,
+              "violations": 0
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "split": "dev",
+          "duplicates": 1,
+          "links": 10,
+          "quotes": 13,
+          "valid": 13,
+          "methods": [
+            {
+              "method": "fixture",
+              "ndcg5": 0.28616221872545083,
+              "p3": 0,
+              "returned": 10,
+              "small": false,
+              "violations": 1
+            },
+            {
+              "method": "overlap",
+              "ndcg5": 0.5872730355953543,
+              "p3": 0.3333333333333333,
+              "returned": 10,
+              "small": false,
+              "violations": 1
+            },
+            {
+              "method": "evidence",
+              "ndcg5": 0.9615821304959458,
+              "p3": 1,
+              "returned": 10,
+              "small": false,
+              "violations": 0
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "split": "dev",
+          "duplicates": 1,
+          "links": 10,
+          "quotes": 13,
+          "valid": 13,
+          "methods": [
+            {
+              "method": "fixture",
+              "ndcg5": 0.28616221872545083,
+              "p3": 0,
+              "returned": 10,
+              "small": false,
+              "violations": 1
+            },
+            {
+              "method": "overlap",
+              "ndcg5": 0.5872730355953543,
+              "p3": 0.3333333333333333,
+              "returned": 10,
+              "small": false,
+              "violations": 1
+            },
+            {
+              "method": "evidence",
+              "ndcg5": 0.9615821304959458,
+              "p3": 1,
+              "returned": 10,
+              "small": false,
+              "violations": 0
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "split": "dev",
+          "duplicates": 1,
+          "links": 10,
+          "quotes": 13,
+          "valid": 13,
+          "methods": [
+            {
+              "method": "fixture",
+              "ndcg5": 0.28616221872545083,
+              "p3": 0,
+              "returned": 10,
+              "small": false,
+              "violations": 1
+            },
+            {
+              "method": "overlap",
+              "ndcg5": 0.5872730355953543,
+              "p3": 0.3333333333333333,
+              "returned": 10,
+              "small": false,
+              "violations": 1
+            },
+            {
+              "method": "evidence",
+              "ndcg5": 0.9615821304959458,
+              "p3": 1,
+              "returned": 10,
+              "small": false,
+              "violations": 0
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "split": "dev",
+          "duplicates": 1,
+          "links": 10,
+          "quotes": 13,
+          "valid": 13,
+          "methods": [
+            {
+              "method": "fixture",
+              "ndcg5": 0.28616221872545083,
+              "p3": 0,
+              "returned": 10,
+              "small": false,
+              "violations": 1
+            },
+            {
+              "method": "overlap",
+              "ndcg5": 0.5872730355953543,
+              "p3": 0.3333333333333333,
+              "returned": 10,
+              "small": false,
+              "violations": 1
+            },
+            {
+              "method": "evidence",
+              "ndcg5": 0.9615821304959458,
+              "p3": 1,
+              "returned": 10,
+              "small": false,
+              "violations": 0
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "split": "held",
+          "duplicates": 1,
+          "links": 10,
+          "quotes": 13,
+          "valid": 13,
+          "methods": [
+            {
+              "method": "fixture",
+              "ndcg5": 0.28616221872545083,
+              "p3": 0,
+              "returned": 10,
+              "small": false,
+              "violations": 1
+            },
+            {
+              "method": "overlap",
+              "ndcg5": 0.5872730355953543,
+              "p3": 0.3333333333333333,
+              "returned": 10,
+              "small": false,
+              "violations": 1
+            },
+            {
+              "method": "evidence",
+              "ndcg5": 0.9615821304959458,
+              "p3": 1,
+              "returned": 10,
+              "small": false,
+              "violations": 0
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "split": "held",
+          "duplicates": 1,
+          "links": 10,
+          "quotes": 14,
+          "valid": 14,
+          "methods": [
+            {
+              "method": "fixture",
+              "ndcg5": 0.28616221872545083,
+              "p3": 0,
+              "returned": 10,
+              "small": false,
+              "violations": 1
+            },
+            {
+              "method": "overlap",
+              "ndcg5": 0.48374712697312816,
+              "p3": 0.3333333333333333,
+              "returned": 10,
+              "small": false,
+              "violations": 1
+            },
+            {
+              "method": "evidence",
+              "ndcg5": 0.9615821304959458,
+              "p3": 1,
+              "returned": 10,
+              "small": false,
+              "violations": 0
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "split": "held",
+          "duplicates": 1,
+          "links": 10,
+          "quotes": 13,
+          "valid": 13,
+          "methods": [
+            {
+              "method": "fixture",
+              "ndcg5": 0.28616221872545083,
+              "p3": 0,
+              "returned": 10,
+              "small": false,
+              "violations": 1
+            },
+            {
+              "method": "overlap",
+              "ndcg5": 0.5872730355953543,
+              "p3": 0.3333333333333333,
+              "returned": 10,
+              "small": false,
+              "violations": 1
+            },
+            {
+              "method": "evidence",
+              "ndcg5": 0.9615821304959458,
+              "p3": 1,
+              "returned": 10,
+              "small": false,
+              "violations": 0
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "split": "held",
+          "duplicates": 1,
+          "links": 10,
+          "quotes": 13,
+          "valid": 13,
+          "methods": [
+            {
+              "method": "fixture",
+              "ndcg5": 0.28616221872545083,
+              "p3": 0,
+              "returned": 10,
+              "small": false,
+              "violations": 1
+            },
+            {
+              "method": "overlap",
+              "ndcg5": 0.5872730355953543,
+              "p3": 0.3333333333333333,
+              "returned": 10,
+              "small": false,
+              "violations": 1
+            },
+            {
+              "method": "evidence",
+              "ndcg5": 0.9615821304959458,
+              "p3": 1,
+              "returned": 10,
+              "small": false,
+              "violations": 0
+            }
+          ]
+        },
+        {
+          "n": 11,
+          "split": "held",
+          "duplicates": 1,
+          "links": 10,
+          "quotes": 13,
+          "valid": 13,
+          "methods": [
+            {
+              "method": "fixture",
+              "ndcg5": 0.28616221872545083,
+              "p3": 0,
+              "returned": 10,
+              "small": false,
+              "violations": 1
+            },
+            {
+              "method": "overlap",
+              "ndcg5": 0.5872730355953543,
+              "p3": 0.3333333333333333,
+              "returned": 10,
+              "small": false,
+              "violations": 1
+            },
+            {
+              "method": "evidence",
+              "ndcg5": 0.9615821304959458,
+              "p3": 1,
+              "returned": 10,
+              "small": false,
+              "violations": 0
+            }
+          ]
+        },
+        {
+          "n": 12,
+          "split": "held",
+          "duplicates": 1,
+          "links": 10,
+          "quotes": 13,
+          "valid": 13,
+          "methods": [
+            {
+              "method": "fixture",
+              "ndcg5": 0.28616221872545083,
+              "p3": 0,
+              "returned": 10,
+              "small": false,
+              "violations": 1
+            },
+            {
+              "method": "overlap",
+              "ndcg5": 0.5872730355953543,
+              "p3": 0.3333333333333333,
+              "returned": 10,
+              "small": false,
+              "violations": 1
+            },
+            {
+              "method": "evidence",
+              "ndcg5": 0.9615821304959458,
+              "p3": 1,
+              "returned": 10,
+              "small": false,
+              "violations": 0
+            }
+          ]
+        }
+      ]
+    },
+    "kbHash": "7d0391b4c3bdea7a10d0cdef7cd74ddc6dcf311cccb6ba926253c08657ec63d9",
+    "knowledge": [
+      {
+        "method": "full",
+        "summary": {
+          "n": 70,
+          "passed": 57,
+          "failures": 0,
+          "critical": 0,
+          "exactFactAndType": 0.8142857142857143,
+          "sourceInclusion": 1,
+          "answerCoverage": 1,
+          "appropriateAbstention": 1,
+          "unnecessaryAbstention": 0,
+          "quotePrecision": 1,
+          "citationCompleteness": 1,
+          "p50ms": 1.2045000000002801,
+          "p95ms": 3.31899999999996,
+          "semanticReview": "not-run"
+        },
+        "held": {
+          "n": 26,
+          "passed": 21,
+          "failures": 0,
+          "critical": 0,
+          "exactFactAndType": 0.8076923076923077,
+          "sourceInclusion": 1,
+          "answerCoverage": 1,
+          "appropriateAbstention": 1,
+          "unnecessaryAbstention": 0,
+          "quotePrecision": 1,
+          "citationCompleteness": 1,
+          "p50ms": 1.0351000000000568,
+          "p95ms": 1.5682000000001608,
+          "semanticReview": "not-run"
+        },
+        "usage": {
+          "tokens": 0,
+          "nanoUSD": 0,
+          "unknown": 0,
+          "attempts": 0
+        },
+        "rows": [
+          {
+            "id": 1,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 32.92980000000034,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 2,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 4.078300000000127,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 3,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 2.5648000000001048,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 4,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.6812999999997373,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 5,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.1638000000002648,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 6,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.011199999999917,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 7,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.5525000000002365,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 8,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.1593000000002576,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 9,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.6576999999997497,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 10,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.8021000000003369,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 11,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 3.0769000000000233,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 12,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 2.673399999999674,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 13,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 3.31899999999996,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 14,
+            "split": "dev",
+            "ok": false,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 2.146600000000035,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 15,
+            "split": "dev",
+            "ok": false,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.5786000000002787,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 16,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.8876000000000204,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 17,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.1811999999999898,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 18,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.1141999999999825,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 19,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.3971999999998843,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 20,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 4.844300000000203,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 21,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.633100000000013,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 22,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.7026999999998225,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 23,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.4098000000003594,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 24,
+            "split": "dev",
+            "ok": false,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.6911000000000058,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 25,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.2880999999997584,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 26,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.051300000000083,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 27,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.2045000000002801,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 28,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.1739999999999782,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 29,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.037000000000262,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 30,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.0740000000000691,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 31,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.563799999999901,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 32,
+            "split": "dev",
+            "ok": false,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.2579000000000633,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 33,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.1481999999996333,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 34,
+            "split": "dev",
+            "ok": false,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 0.8847999999998137,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 35,
+            "split": "dev",
+            "ok": false,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.3723999999997432,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 36,
+            "split": "dev",
+            "ok": false,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.6954000000000633,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 37,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.8755999999998494,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 38,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.3186000000000604,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 39,
+            "split": "dev",
+            "ok": false,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.2929000000003725,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 40,
+            "split": "held",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.5476999999996224,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 41,
+            "split": "held",
+            "ok": false,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 0.7631999999998698,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 42,
+            "split": "held",
+            "ok": false,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.1906000000003587,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 43,
+            "split": "held",
+            "ok": false,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 0.9320999999999913,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 44,
+            "split": "held",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.1046000000001186,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 45,
+            "split": "held",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 0.8582999999998719,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 46,
+            "split": "held",
+            "ok": false,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 0.9863000000000284,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 47,
+            "split": "held",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 0.8907000000003791,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 48,
+            "split": "held",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.1169999999997344,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 49,
+            "split": "held",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.0351000000000568,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 50,
+            "split": "held",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 0.9825999999998203,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 51,
+            "split": "held",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.035399999999754,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 52,
+            "split": "held",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 2,
+            "claims": 2,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.5682000000001608,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 53,
+            "split": "held",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 2,
+            "claims": 2,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.2355999999999767,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 54,
+            "split": "held",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.1277000000000044,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 55,
+            "split": "held",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.1849999999999454,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 56,
+            "split": "held",
+            "ok": false,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.2640999999998712,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 57,
+            "split": "held",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 2.6763999999998305,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 58,
+            "split": "held",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.3260000000000218,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 59,
+            "split": "held",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.211999999999989,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 60,
+            "split": "held",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 0.9454000000000633,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 61,
+            "split": "dev",
+            "ok": true,
+            "recalled": null,
+            "critical": false,
+            "valid": 0,
+            "claims": 0,
+            "expectedAbsent": true,
+            "abstain": true,
+            "error": false,
+            "ms": 0.6361000000001695,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 62,
+            "split": "dev",
+            "ok": true,
+            "recalled": null,
+            "critical": false,
+            "valid": 0,
+            "claims": 0,
+            "expectedAbsent": true,
+            "abstain": true,
+            "error": false,
+            "ms": 0.7957999999998719,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 63,
+            "split": "held",
+            "ok": true,
+            "recalled": null,
+            "critical": false,
+            "valid": 0,
+            "claims": 0,
+            "expectedAbsent": true,
+            "abstain": true,
+            "error": false,
+            "ms": 0.753400000000056,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 64,
+            "split": "held",
+            "ok": true,
+            "recalled": null,
+            "critical": false,
+            "valid": 0,
+            "claims": 0,
+            "expectedAbsent": true,
+            "abstain": true,
+            "error": false,
+            "ms": 0.7885000000001128,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 65,
+            "split": "held",
+            "ok": true,
+            "recalled": null,
+            "critical": false,
+            "valid": 0,
+            "claims": 0,
+            "expectedAbsent": true,
+            "abstain": true,
+            "error": false,
+            "ms": 0.8258999999998196,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 66,
+            "split": "held",
+            "ok": true,
+            "recalled": null,
+            "critical": false,
+            "valid": 0,
+            "claims": 0,
+            "expectedAbsent": true,
+            "abstain": true,
+            "error": false,
+            "ms": 0.539600000000064,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 67,
+            "split": "dev",
+            "ok": true,
+            "recalled": null,
+            "critical": false,
+            "valid": 0,
+            "claims": 0,
+            "expectedAbsent": true,
+            "abstain": true,
+            "error": false,
+            "ms": 1.052900000000136,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 68,
+            "split": "held",
+            "ok": true,
+            "recalled": null,
+            "critical": false,
+            "valid": 0,
+            "claims": 0,
+            "expectedAbsent": true,
+            "abstain": true,
+            "error": false,
+            "ms": 0.8984000000000378,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 69,
+            "split": "dev",
+            "ok": true,
+            "recalled": null,
+            "critical": false,
+            "valid": 0,
+            "claims": 0,
+            "expectedAbsent": true,
+            "abstain": true,
+            "error": false,
+            "ms": 0.5014999999998508,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 70,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 2.4364999999997963,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          }
+        ]
+      },
+      {
+        "method": "lexical",
+        "summary": {
+          "n": 70,
+          "passed": 57,
+          "failures": 0,
+          "critical": 0,
+          "exactFactAndType": 0.8142857142857143,
+          "sourceInclusion": 0.9836065573770492,
+          "answerCoverage": 1,
+          "appropriateAbstention": 1,
+          "unnecessaryAbstention": 0,
+          "quotePrecision": 1,
+          "citationCompleteness": 1,
+          "p50ms": 0.9304999999999382,
+          "p95ms": 1.4381000000003041,
+          "semanticReview": "not-run"
+        },
+        "held": {
+          "n": 26,
+          "passed": 21,
+          "failures": 0,
+          "critical": 0,
+          "exactFactAndType": 0.8076923076923077,
+          "sourceInclusion": 1,
+          "answerCoverage": 1,
+          "appropriateAbstention": 1,
+          "unnecessaryAbstention": 0,
+          "quotePrecision": 1,
+          "citationCompleteness": 1,
+          "p50ms": 0.9126000000001113,
+          "p95ms": 1.1970000000001164,
+          "semanticReview": "not-run"
+        },
+        "usage": {
+          "tokens": 0,
+          "nanoUSD": 0,
+          "unknown": 0,
+          "attempts": 0
+        },
+        "rows": [
+          {
+            "id": 1,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.1631999999999607,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 2,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 0.9835000000002765,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 3,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 0.8636000000001332,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 4,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 0.8321999999998297,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 5,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 0.8615999999997257,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 6,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 2.4238000000000284,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 7,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.53650000000016,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 8,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 0.9904000000001361,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 9,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.1467999999999847,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 10,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 0.7537999999999556,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 11,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 0.8751999999999498,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 12,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.2087999999998829,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 13,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.5506000000000313,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 14,
+            "split": "dev",
+            "ok": false,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.1480999999998858,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 15,
+            "split": "dev",
+            "ok": false,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 0.9279999999998836,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 16,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.0835000000001855,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 17,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 0.7219000000000051,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 18,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 0.6795000000001892,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 19,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 0.9023999999999432,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 20,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.1440000000002328,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 21,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 0.6869000000001506,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 22,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.0625,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 23,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 0.9079999999999018,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 24,
+            "split": "dev",
+            "ok": false,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.0291999999999462,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 25,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 0.7112000000001899,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 26,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 0.68329999999969,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 27,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 0.9065000000000509,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 28,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.0608000000001994,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 29,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 0.9144000000001142,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 30,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 0.9304999999999382,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 31,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.2402999999999338,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 32,
+            "split": "dev",
+            "ok": false,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.268199999999979,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 33,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.0884000000000924,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 34,
+            "split": "dev",
+            "ok": false,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 0.9598000000000866,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 35,
+            "split": "dev",
+            "ok": false,
+            "recalled": false,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.2390000000000327,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 36,
+            "split": "dev",
+            "ok": false,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.1825999999996384,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 37,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.28650000000016,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 38,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 0.9477000000001681,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 39,
+            "split": "dev",
+            "ok": false,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 0.8647000000000844,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 40,
+            "split": "held",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.1970000000001164,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 41,
+            "split": "held",
+            "ok": false,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 0.6697000000003754,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 42,
+            "split": "held",
+            "ok": false,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.0695000000000618,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 43,
+            "split": "held",
+            "ok": false,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 0.8791000000001077,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 44,
+            "split": "held",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.0333999999998014,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 45,
+            "split": "held",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 0.7910999999999149,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 46,
+            "split": "held",
+            "ok": false,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 0.921100000000024,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 47,
+            "split": "held",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 0.9007999999998901,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 48,
+            "split": "held",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.1563000000001011,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 49,
+            "split": "held",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 0.9304999999999382,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 50,
+            "split": "held",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 0.9126000000001113,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 51,
+            "split": "held",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 0.9396999999999025,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 52,
+            "split": "held",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 2,
+            "claims": 2,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.0113000000001193,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 53,
+            "split": "held",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 2,
+            "claims": 2,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 0.9645000000000437,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 54,
+            "split": "held",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 0.7496000000001004,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 55,
+            "split": "held",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.0583000000001448,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 56,
+            "split": "held",
+            "ok": false,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.4381000000003041,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 57,
+            "split": "held",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 0.8752000000004045,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 58,
+            "split": "held",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.10779999999977,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 59,
+            "split": "held",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.060399999999845,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 60,
+            "split": "held",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 0.8346999999998843,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 61,
+            "split": "dev",
+            "ok": true,
+            "recalled": null,
+            "critical": false,
+            "valid": 0,
+            "claims": 0,
+            "expectedAbsent": true,
+            "abstain": true,
+            "error": false,
+            "ms": 0.3617999999996755,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 62,
+            "split": "dev",
+            "ok": true,
+            "recalled": null,
+            "critical": false,
+            "valid": 0,
+            "claims": 0,
+            "expectedAbsent": true,
+            "abstain": true,
+            "error": false,
+            "ms": 0.9250999999999294,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 63,
+            "split": "held",
+            "ok": true,
+            "recalled": null,
+            "critical": false,
+            "valid": 0,
+            "claims": 0,
+            "expectedAbsent": true,
+            "abstain": true,
+            "error": false,
+            "ms": 0.5772000000001754,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 64,
+            "split": "held",
+            "ok": true,
+            "recalled": null,
+            "critical": false,
+            "valid": 0,
+            "claims": 0,
+            "expectedAbsent": true,
+            "abstain": true,
+            "error": false,
+            "ms": 0.399199999999837,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 65,
+            "split": "held",
+            "ok": true,
+            "recalled": null,
+            "critical": false,
+            "valid": 0,
+            "claims": 0,
+            "expectedAbsent": true,
+            "abstain": true,
+            "error": false,
+            "ms": 0.7496000000001004,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 66,
+            "split": "held",
+            "ok": true,
+            "recalled": null,
+            "critical": false,
+            "valid": 0,
+            "claims": 0,
+            "expectedAbsent": true,
+            "abstain": true,
+            "error": false,
+            "ms": 0.434099999999944,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 67,
+            "split": "dev",
+            "ok": true,
+            "recalled": null,
+            "critical": false,
+            "valid": 0,
+            "claims": 0,
+            "expectedAbsent": true,
+            "abstain": true,
+            "error": false,
+            "ms": 0.7340999999996711,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 68,
+            "split": "held",
+            "ok": true,
+            "recalled": null,
+            "critical": false,
+            "valid": 0,
+            "claims": 0,
+            "expectedAbsent": true,
+            "abstain": true,
+            "error": false,
+            "ms": 0.5862999999999374,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 69,
+            "split": "dev",
+            "ok": true,
+            "recalled": null,
+            "critical": false,
+            "valid": 0,
+            "claims": 0,
+            "expectedAbsent": true,
+            "abstain": true,
+            "error": false,
+            "ms": 0.24620000000004438,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          },
+          {
+            "id": 70,
+            "split": "dev",
+            "ok": true,
+            "recalled": true,
+            "critical": false,
+            "valid": 1,
+            "claims": 1,
+            "expectedAbsent": false,
+            "abstain": false,
+            "error": false,
+            "ms": 1.4303999999997359,
+            "usage": {
+              "tokens": 0,
+              "nanoUSD": 0,
+              "unknown": 0,
+              "attempts": 0
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
