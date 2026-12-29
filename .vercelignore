@@ -1,0 +1,12 @@
+artifacts
+.env*
+.git
+.vercel
+supabase
+docs
+notebooks
+test-results
+playwright-report
+*.pdf
+*.docx
+*.doc
