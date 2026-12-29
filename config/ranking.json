@@ -1,0 +1,18 @@
+{
+  "version": "v1",
+  "minimumCoverage": 0.6,
+  "weights": {
+    "required": 45,
+    "preferred": 15,
+    "role": 20,
+    "experience": 10,
+    "preferences": 10
+  },
+  "evidence": {
+    "demonstrated": 1,
+    "stated": 0.6,
+    "adjacent": 0.25,
+    "not_evidenced": 0,
+    "contradicted": 0
+  }
+}

@@ -1,0 +1,40 @@
+[
+  {
+    "id": "a",
+    "title": "Software Engineer",
+    "company": "Fictional · Drift Works",
+    "mode": "Onsite",
+    "location": "Hyderabad",
+    "description": "Required: React, TypeScript and JavaScript. Preferred: PostgreSQL. 2 years of professional experience. Full time."
+  },
+  {
+    "id": "b",
+    "title": "Python Engineer",
+    "company": "Fictional · Forest Lab",
+    "mode": "Remote",
+    "location": "India",
+    "description": "Required: Python and PostgreSQL. Preferred: Docker. 2 years of professional experience."
+  },
+  {
+    "id": "c",
+    "title": "Frontend Developer",
+    "company": "Fictional · Spark Studio",
+    "mode": "Hybrid",
+    "location": "Bengaluru",
+    "description": "Required: JavaScript, React. Preferred: CSS. 1 year experience."
+  },
+  {
+    "id": "d",
+    "title": "Senior Java Engineer",
+    "company": "Fictional · Paper Cloud",
+    "description": "Java and Spring required. 6 years professional experience."
+  },
+  {
+    "id": "e",
+    "title": "AI Developer",
+    "company": "Fictional · River AI",
+    "mode": "Remote",
+    "description": "Python and RAG required. Preferred: LLM and MCP."
+  },
+  { "id": "f", "title": "Software Engineer", "company": "Fictional · Prism" }
+]
