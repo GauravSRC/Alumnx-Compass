@@ -1,0 +1,79 @@
+{
+  "updated_at": "2026-12-29T18:47:25Z",
+  "repository": "https://github.com/GauravSRC/Alumnx-Compass",
+  "deployment": "https://alumnx-compass.vercel.app",
+  "release_ready": false,
+  "measured_revision": "f6389e67531d7a8d993c4a1e7174a9d6563b7503",
+  "checks": [
+    {
+      "check": "Application, server adapters, schema and scripts",
+      "status": "implemented",
+      "evidence": "docs/REQUIREMENTS_TRACEABILITY.md"
+    },
+    {
+      "check": "Primary and About Google Doc exports, guide hash and date disagreement",
+      "status": "live-tested",
+      "evidence": "docs/EVALUATION.md"
+    },
+    {
+      "check": "Cited chat, profiles, preferences, jobs, receipts and analytics",
+      "status": "fixture-tested",
+      "evidence": "https://github.com/GauravSRC/Alumnx-Compass/actions/runs/52588752974"
+    },
+    {
+      "check": "SQL policies with emulated Supabase schemas",
+      "status": "fixture-tested",
+      "evidence": "tests/integration/db.test.ts"
+    },
+    {
+      "check": "SDK handshake, 401/403 and Gemini repair ledger with controlled responses",
+      "status": "fixture-tested",
+      "evidence": "tests/integration/providers.test.ts"
+    },
+    {
+      "check": "70 KB cases and 12 fictional profiles",
+      "status": "fixture-tested",
+      "evidence": "artifacts/public/offline.json"
+    },
+    {
+      "check": "Vercel public setup page and health revision only",
+      "status": "live-tested",
+      "evidence": "https://alumnx-compass.vercel.app/api/health"
+    },
+    {
+      "check": "Supabase Auth, KB activation, Storage and hosted two-user RLS",
+      "status": "blocked",
+      "evidence": "Missing project credentials. See docs/MANUAL_ACTIONS.md"
+    },
+    {
+      "check": "Gemini response, inferred sentiment, usage and price readiness",
+      "status": "blocked",
+      "evidence": "Missing server API key. Run npm run doctor:live"
+    },
+    {
+      "check": "Real MCP schemas, portal ranking and URLs",
+      "status": "blocked",
+      "evidence": "Missing personal URL. See docs/MCP_CONTRACT.md"
+    },
+    {
+      "check": "Deployed end-to-end journeys",
+      "status": "blocked",
+      "evidence": "Run npm run verify:deployed after live setup"
+    },
+    {
+      "check": "Live evaluation and independent semantic review",
+      "status": "not-run",
+      "evidence": "docs/EVALUATION.md"
+    },
+    {
+      "check": "Kaggle CPU notebook, analysis cells tested locally",
+      "status": "optional",
+      "evidence": "notebooks/README.md"
+    },
+    {
+      "check": "Submission forms and recording",
+      "status": "not-run",
+      "evidence": "docs/SUBMISSION_TEXT.md"
+    }
+  ]
+}

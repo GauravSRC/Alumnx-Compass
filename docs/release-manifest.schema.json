@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Compass command receipt",
+  "type": "object",
+  "required": [
+    "tested_code_sha",
+    "dirty_worktree",
+    "started_at",
+    "finished_at",
+    "mode",
+    "task",
+    "pricing",
+    "ranking",
+    "model",
+    "status",
+    "checks",
+    "details"
+  ],
+  "properties": {
+    "tested_code_sha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "dirty_worktree": {
+      "type": "boolean"
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "finished_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "mode": {
+      "enum": [
+        "offline",
+        "live"
+      ]
+    },
+    "status": {
+      "enum": [
+        "running",
+        "blocked",
+        "passed"
+      ]
+    },
+    "model": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pricing": {
+      "type": "string"
+    },
+    "ranking": {
+      "type": "string"
+    },
+    "checks": {
+      "type": "object"
+    },
+    "details": {
+      "type": "object"
+    },
+    "task": {
+      "type": "string"
+    }
+  }
+}
