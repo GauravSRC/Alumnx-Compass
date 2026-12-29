@@ -1,0 +1,15 @@
+{
+  "version": "2026-12-v1",
+  "programs": "primary",
+  "challenge": "guide",
+  "secondary": "about",
+  "documents": {
+    "primary": "12lz4L7rbOod86ouZ_ir5pd_uwySbnuw6uUKwNaZcd84",
+    "about": "1XV5_rqBboCG7tc4SBrIL7GI1VSVTtpEV2TO4MlVrtyk"
+  },
+  "guide": {
+    "file": "Alumnx AI FDE Talent Hunt Participant Guide.pdf",
+    "sha256": "ce9fd04d796e4ab988e0dc1d96511b5406ccd23023b64d24f8f2cb1a254d21db",
+    "url": "https://alumnx.com/fde-talent-hunt"
+  }
+}

@@ -1,0 +1,23 @@
+1. About Alumnx AI Labs
+Vijender Pochampally founded Alumnx AI Labs in Hyderabad and leads the training.
+Contact
+Email support@alumnx.com for program questions.
+3. Our programs and curriculum
+The two plans
+Standard costs ₹20,060 including GST. Placement Support costs ₹25,000 including GST. Both cover the six-week core. The latter adds mock interviews and placement training. Support is for deserving candidates.
+An honest note on jobs
+Alumnx does not guarantee a job. A referral is available to the top 10 graduates.
+3.1 AI FDE Accelerator
+The live Accelerator runs from 18 January to 26 February 2027. Weekday classes run 9 to 10 PM IST.
+Week 4
+RAG covers vector databases, embeddings and chunking.
+Week 6
+MCP includes building and securing a server.
+3.2 Personalised AI Mentorship
+Senior leaders can apply for one-to-one guidance. Each cohort has five places.
+4. AI and ML career advice
+An FDE builds and deploys AI in customer environments. Practise API integrations, evaluation and deployment.
+6. FDE Talent Hunt
+28 Dec 2026
+hunt starts, 8 PM IST
+The interns are announced by 6 January.
