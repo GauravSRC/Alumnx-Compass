@@ -35,6 +35,7 @@
     "mode": {
       "enum": [
         "offline",
+        "portfolio_demo",
         "live"
       ]
     },

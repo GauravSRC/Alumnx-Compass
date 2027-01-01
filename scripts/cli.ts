@@ -10,6 +10,7 @@ import {
 } from "node:fs";
 import { join } from "node:path";
 import { assertOk, config, now, publicError, Problem } from "../lib/config";
+import { mode } from "../lib/mode";
 import pricing from "../config/pricing.json";
 import ranking from "../config/ranking.json";
 import { evaluate } from "./eval";
@@ -42,7 +43,8 @@ const live =
     "models:list",
     "mcp:inspect",
     "eval:live",
-    "verify:deployed",
+    "verify:live-deployed",
+    "verify:live",
   ].includes(task) ||
   (task === "kb:sync" && !process.argv.includes("--local"));
 const manifest = {
@@ -55,7 +57,11 @@ const manifest = {
     live && /^gemini-[a-z0-9.-]+$/.test(process.env.GEMINI_MODEL || "")
       ? process.env.GEMINI_MODEL
       : null,
-  mode: live ? "live" : "offline",
+  mode: live
+    ? "live"
+    : task.startsWith("verify:")
+      ? "portfolio_demo"
+      : "offline",
   task,
 };
 const checks: Record<string, unknown> = {};
@@ -88,13 +94,14 @@ function scan() {
       for (const f of readdirSync(d)) {
         const p = join(d, f);
         if (statSync(p).isDirectory()) walk(p);
-        else if (p.endsWith(".js")) list.push(p);
+        else if (/\.(m?js|css|html)$/.test(p)) list.push(p);
       }
   }
   walk(".next/static");
+  walk("public/local");
   for (const name of list) {
     assertOk(
-      !/^\.env(?!\.example)|^artifacts\/private|\.docx?$|(?<!ARCHITECTURE)\.pdf$/i.test(
+      !/^\.env(?!\.example)|^artifacts\/private|\.docx?$|\.(?:pem|key|har|sqlite|db|token)$|(?<!ARCHITECTURE)\.pdf$/i.test(
         name,
       ),
       "Private file staged.",
@@ -133,10 +140,10 @@ async function main(): Promise<unknown> {
       return (await import("./diagram")).render();
     case "doctor": {
       const local = scan();
-      if (process.env.APP_MODE === "live") config();
+
       return {
         ...local,
-        mode: process.env.APP_MODE || "setup",
+        mode: mode(),
         live: "Use doctor:live for real probes",
       };
     }
@@ -183,7 +190,73 @@ async function main(): Promise<unknown> {
         );
       return result;
     }
+    case "verify:portfolio": {
+      const env = {
+        VERCEL: "1",
+        APP_MODE: "live",
+        COMPASS_ENABLE_LIVE: "false",
+        CHECK_URL: "",
+        GEMINI_API_KEY: "",
+        ALUMNX_MCP_URL: "",
+        SUPABASE_SECRET_KEY: "",
+        SUPABASE_SERVICE_ROLE_KEY: "",
+        NEXT_PUBLIC_SUPABASE_URL: "",
+        NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "",
+      };
+      checks.source = scan();
+      for (const step of [
+        "format:check",
+        "lint",
+        "typecheck",
+        "test",
+        "build",
+        "test:e2e",
+        "test:fixture",
+        "eval:offline",
+      ])
+        run(step, env);
+      return { bundle: scan() };
+    }
     case "verify:deployed": {
+      const raw = opt("base-url");
+      assertOk(
+        raw && /^https:\/\/[a-z0-9.-]+$/i.test(raw),
+        "Pass --base-url with an HTTPS origin.",
+      );
+      const preview = process.argv.includes("--preview");
+      assertOk(!dirty, "Commit the tested files first.");
+      if (!preview)
+        assertOk(
+          git("ls-remote", "origin", "refs/heads/main").startsWith(sha),
+          "Origin does not match HEAD.",
+        );
+      for (let i = 0; i < 2; i++) {
+        const res = await fetch(raw + "/api/health", {
+          redirect: "manual",
+          signal: AbortSignal.timeout(30000),
+          cache: "no-store",
+        });
+        assertOk(
+          res.ok &&
+            res.headers.get("content-type")?.includes("application/json"),
+          "Public health unavailable.",
+        );
+        const info = await res.json();
+        assertOk(
+          info.ready === true &&
+            info.sha === sha &&
+            info.mode === "portfolio_demo" &&
+            info.demoData === true &&
+            info.externalProviders === false &&
+            info.storage === "browser",
+          "Demo mode or deployment revision mismatch.",
+        );
+        checks.health = info;
+      }
+      run("test:e2e", { CHECK_URL: raw });
+      return { origin: raw, preview };
+    }
+    case "verify:live-deployed": {
       const raw = opt("base-url");
       assertOk(
         raw && /^https:\/\/[a-z0-9.-]+$/i.test(raw),
@@ -221,10 +294,10 @@ async function main(): Promise<unknown> {
         "Deployment needs live environment settings. Set them and redeploy.",
       );
       assertOk(info.hash === (await active()).hash, "Wrong Supabase KB hash.");
-      run("test:e2e", { CHECK_URL: raw });
+      run("test:fixture", { CHECK_URL: raw });
       return { origin: raw, kbHash: info.hash };
     }
-    case "verify:release": {
+    case "verify:live": {
       checks.scan = scan();
       for (const step of [
         "lint",
@@ -235,20 +308,17 @@ async function main(): Promise<unknown> {
         "eval:offline",
       ])
         run(step, {
-          APP_MODE: "fixture",
+          APP_MODE: "fixture_test",
           APP_BASE_URL: "http://localhost:3000",
           CHECK_URL: "",
         });
       checks.bundle = scan();
       assertOk(!dirty, "Commit changes before release.");
-      assertOk(
-        process.env.APP_MODE === "live",
-        "Live release blocked. Set APP_MODE=live and the five service credentials. Run npm run setup:live.",
-      );
+      assertOk(mode() === "live", "Check live opt-in and provider settings.");
       config();
       run("doctor:live");
       run("eval:live");
-      const deployed = dir + "verify-deployed.json";
+      const deployed = dir + "verify-live-deployed.json";
       const receipt = existsSync(deployed)
         ? JSON.parse(readFileSync(deployed, "utf8"))
         : null;
@@ -256,12 +326,11 @@ async function main(): Promise<unknown> {
         receipt?.tested_code_sha === sha &&
           receipt.status === "passed" &&
           !receipt.dirty_worktree,
-        "Run verify:deployed on the final revision.",
+        "Run verify:live-deployed on the final revision.",
       );
       return {
         automated: true,
-        manual:
-          "Review semantic labels, exposed links and challenge dates before submission.",
+        manual: "Review semantic labels and exposed links before release.",
       };
     }
     case "handoff": {

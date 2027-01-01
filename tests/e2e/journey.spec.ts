@@ -7,7 +7,7 @@ async function start(page: Page) {
     page.getByRole("textbox", { name: "Message", exact: true }),
   ).toBeVisible();
   const info = await (await page.request.get("/api/health")).json();
-  expect(info.mode).toBe(live ? "live" : "fixture");
+  expect(info.mode).toBe(live ? "live" : "fixture_test");
 }
 async function nav(page: Page, name: string) {
   if ((page.viewportSize()?.width || 0) <= 900)

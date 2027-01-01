@@ -1,21 +1,28 @@
 import { defineConfig } from "@playwright/test";
-import * as nextEnv from "@next/env";
-nextEnv.loadEnvConfig(process.cwd());
-const baseURL = process.env.CHECK_URL || "http://localhost:3000";
+const integration = process.env.npm_lifecycle_event === "test:fixture";
+const port = integration ? 3192 : 3191;
+const baseURL = process.env.CHECK_URL || "http://localhost:" + port;
 export default defineConfig({
   testDir: "tests/e2e",
+  testMatch: integration ? "journey.spec.ts" : "portfolio.spec.ts",
   workers: 1,
   retries: 0,
-  timeout: process.env.CHECK_URL ? 360000 : 55000,
-  expect: { timeout: process.env.CHECK_URL ? 120000 : 12000 },
+  timeout: process.env.CHECK_URL ? 180000 : 80000,
+  expect: { timeout: process.env.CHECK_URL ? 40000 : 18000 },
   use: { baseURL, trace: "off", screenshot: "off", reducedMotion: "reduce" },
   webServer: process.env.CHECK_URL
     ? undefined
     : {
-        command: "npm run start",
+        command: "npm run start -- --port " + port,
         url: baseURL,
-        reuseExistingServer: !process.env.CI,
-        env: { APP_MODE: "fixture", APP_BASE_URL: baseURL },
+        reuseExistingServer: false,
+        env: {
+          APP_MODE: integration ? "fixture_test" : "live",
+          VERCEL: integration ? "" : "1",
+          APP_BASE_URL: baseURL,
+          GEMINI_API_KEY: "",
+          COMPASS_ENABLE_LIVE: "false",
+        },
         timeout: 90000,
       },
 });

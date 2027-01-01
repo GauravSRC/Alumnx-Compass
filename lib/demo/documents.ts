@@ -100,12 +100,17 @@ async function word(bytes: Uint8Array): Promise<Part[]> {
   assertOk(expected <= 180, "Too many archive entries.");
   let offset = view.getUint32(bytes.length - 6, true);
   const names = new Set<string>();
+  let declared = 0;
+  const expansionLimit = 16000000;
+  const expansionError = "Expanded Word document exceeds 16 MB.";
   for (let i = 0; i < expected; i++) {
     assertOk(
       view.getUint32(offset, true) === 0x02014b50 &&
         !(view.getUint16(offset + 8, true) & 1),
       bad,
     );
+    declared += view.getUint32(offset + 24, true);
+    assertOk(declared <= expansionLimit, expansionError);
     const length = view.getUint16(offset + 28, true);
     const name = new TextDecoder().decode(
       bytes.subarray(offset + 46, offset + 46 + length),
@@ -132,9 +137,10 @@ async function word(bytes: Uint8Array): Promise<Part[]> {
     const decoder = new TextDecoder("utf-8", { fatal: true });
     let text = "";
     entry.ondata = (err, data, final) => {
+      assertOk(expanded <= expansionLimit, expansionError);
       assertOk(!err, bad);
       expanded += data.length;
-      assertOk(expanded <= 16000000, "Expanded Word document exceeds 16 MB.");
+      assertOk(expanded <= expansionLimit, expansionError);
       if (keep) {
         text += decoder.decode(data, { stream: !final });
         if (final) docs.set(entry.name, text);
@@ -149,6 +155,7 @@ async function word(bytes: Uint8Array): Promise<Part[]> {
     types = docs.get("[Content_Types].xml");
   assertOk(
     !names.size &&
+      declared === expanded &&
       xml &&
       types &&
       types.includes("wordprocessingml.document.main+xml") &&
