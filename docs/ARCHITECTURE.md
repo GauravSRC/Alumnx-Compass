@@ -1,22 +1,33 @@
-# Alumnx Compass architecture
+# Architecture
 
-[One-page PDF](ALUMNX_COMPASS_ARCHITECTURE.pdf) · [Editable SVG](architecture.svg) · [PNG](ALUMNX_COMPASS_ARCHITECTURE.png)
+![The browser owns public retrieval, evidence review, ranking and storage. An opt-in server has a separate path to providers.](ALUMNX_COMPASS_ARCHITECTURE.png)
 
-![Request paths and trust boundaries](ALUMNX_COMPASS_ARCHITECTURE.png)
+[Vector](architecture.svg) · [Single-page PDF](ALUMNX_COMPASS_ARCHITECTURE.pdf) · [Implementation decisions](DECISIONS.md) · [Privacy](SECURITY_AND_PRIVACY.md)
 
-Use `npm exec -- playwright install chromium` and `npm run diagram:render` to regenerate the PDF and PNG. Chromium runs only during development. The script checks label widths.
+## Request boundary
 
-## A request from end to end
+| Request | Public installation | Separately configured instance |
+| --- | --- | --- |
+| `/` | Browser application | Redirect to `/live` for validated configuration or local tests |
+| `/demo` | Static entry for the same application | Always the browser application |
+| `/live` | Self-hosting diagnostic and link back | Integration client |
+| `/api/compass` | 404 before sessions or input parsing | Server workflow with authorization |
+| `/api/health` | Demo capabilities, source edition and SHA | Active source availability and mode. Provider verification is separate |
+| `/api/health?demo` | Demo capabilities | Demo capabilities |
 
-1. The App Router serves a static shell. The browser checks the active source hash and environment status, then establishes or resumes a Supabase anonymous session. The server verifies its Bearer token using Auth. A separate filesystem adapter supports local fixtures only.
-2. A strict action discriminant dispatches chat, upload, correction, search, preference, save, feedback and erasure requests through one Node route. PostgreSQL serializes acquisition, rejects overlapping turns and reserves a bounded number of attempts. No function depends on work scheduled after its response.
-3. A chat understanding call classifies topic and conversational tone. The server routes only to evidence selection or read-only searches. Structured actions bypass routing. Public progress reads the current lease stage. Gemini text goes through schema and evidence checks. The end user sees the final result, supporting excerpts and accounting.
-4. A direct upload goes to a private owner path. The server retrieves it through the user's client and deletes the temporary object after reading its bytes. PDF.js and Mammoth produce exact page or paragraph spans. Review and corrections precede the explicit resume search. Keyword requests can run independently.
-5. The official MCP client discovers schemas anew, invokes bounded searches, normalizes and deduplicates results. The first 15 listings can receive one batched task extraction. A deterministic matcher scores the saved pool. A preference update computes the previous order and displays local changes. Refresh makes a new request.
-6. A conversation owns bounded JSON for turns, source excerpts, profile versions, corrections, preferences, the current search snapshot and ratings. Foreign keys constrain separate run and usage rows to the same owner. The server aggregates personal events or redacted operator counts. Query receipts use the recorded attempts. Insights also reconciles attempts interrupted before a turn was persisted.
+The [server switch](../lib/mode.ts) recognizes three modes. Missing, invalid or stale settings select `portfolio_demo`. The two live flags and validated configuration are required together. Local `fixture_test` is rejected when Vercel is present. The default page never mounts the integration client. The Vercel function holds no visitor state.
 
-## Boundaries and scale
+## One public interaction
 
-Supabase stores authorized source versions separately. The active pointer changes atomically. Every new question checks the pointer and reuses an immutable section array by hash. The About document can corroborate or contradict challenge dates. A summarized guide registry controls logistics. The private operator can import a replacement overview.
+1. [Portfolio](../components/demo/Portfolio.tsx) restores a versioned IndexedDB record or starts a temporary session. Question text goes to the local controller. The browser requests static code and a worker on demand. Only the sample button fetches a document from the site.
+2. [Retrieval](../lib/demo/knowledge.ts) scopes a short follow-up using the last track, ranks the 18 sample sections and restricts results to supported intents. Answers retain source IDs, headings, excerpts and relevance. Missing support, incomplete combinations, ambiguous references and two known date conflicts have explicit outputs.
+3. [Document readers](../lib/demo/documents.ts) return a profile of short evidence spans. PDF.js extracts text items in a worker. WordprocessingML text is read from the bounded DOCX archive. [Profile rules](../lib/resumes/profile.ts) label skills, roles, education and dated work. The visitor reviews, removes or supplies evidence before ranking.
+4. [The ranker](../lib/matching/rank.ts) joins criteria to evidence and groups results by compatibility and coverage. A preference event keeps the pool fixed and remembers the prior order. The receipt shows what changed. Each listing has a drill-down to the source sentence and document location.
+5. [The reducer](../lib/demo/model.ts) consumes events carrying their own identifiers, timestamps and reviewed facts. Replaying a sequence against the same edition yields the same state. Ratings and aggregate counts share that state. No event log containing deleted records is kept.
+6. [Storage](../lib/demo/storage.ts) projects permitted fields into one atomic record per origin and browser profile. Version 2 migrates conversation history from version 1 without carrying profiles across. Writes check the last committed snapshot within the transaction. A stale tab cannot write back previously deleted evidence. A quota error leaves changes in memory and warns the user. Reset clears the store.
 
-The current implementation favors a small challenge deployment. A conversation is limited to 80 turns and approximately 1.8 million JSON characters. Personal history and operator summaries cover up to 100 and 500 recently updated conversations respectively. Expired run reservations settle on the next acquisition. A database queue, normalized evidence tables, server-side pagination and background retention jobs are possible scaling changes.
+## Opt-in server path
+
+The [integration guide](SELF_HOSTING.md) describes a different trust boundary. A verified Supabase session scopes requests, database leases and spending reservations. The server retrieves versioned source material, validates model output and allows only the [two read-only MCP searches](MCP_CONTRACT.md). The live parser uses server PDF.js and Mammoth. This path shares evidence types and deterministic scoring with the browser. The demo does not import provider SDKs to perform those operations.
+
+The [local regression suite](../tests/e2e/journey.spec.ts) exercises the separate server workflow with controlled inputs and ignored files under `artifacts/private/guests`. It makes no claims about hosted service availability.

@@ -1,85 +1,70 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="960" viewBox="0 0 1600 960">
-<defs>
-<marker id="end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-<path d="M0 0L8 4L0 8Z" fill="#26796f"/>
-</marker>
-</defs>
-<rect width="1600" height="960" fill="#f4f8fb"/>
-<rect width="1600" height="135" fill="#10232f"/>
-<g font-family="Segoe UI, Arial, sans-serif">
-<text x="54" y="63" font-size="43" font-weight="700" fill="#fff" data-max="1500">Alumnx Compass</text>
-<text x="55" y="104" font-size="23" font-weight="400" fill="#cde7e9" data-max="1500">A cited guide to programs and a private, evidence-based job search</text>
-<text x="1160" y="59" font-size="19" font-weight="700" fill="#60ddbf" data-max="1500">AI FDE TALENT HUNT</text>
-<text x="1160" y="97" font-size="22" font-weight="400" fill="#ffffff" data-max="1500">Gaurav Singh   /   Individual entry</text>
-<text x="52" y="187" font-size="17" font-weight="700" fill="#147061" data-max="1500">01    BROWSER</text>
-<text x="462" y="187" font-size="17" font-weight="700" fill="#147061" data-max="1500">02    TRUSTED SERVER    /    NEXT.JS ON VERCEL</text>
-<text x="1187" y="187" font-size="17" font-weight="700" fill="#147061" data-max="1500">03    EXTERNAL SERVICES</text>
-<rect x="48" y="213" width="340" height="225" fill="#fff" stroke="#b8ccda" rx="17"/>
-<text x="72" y="253" font-size="24" font-weight="700" fill="#152e43" data-max="295">WhatsApp-style chat</text>
-<text x="72" y="291" font-size="20" font-weight="400" fill="#334e60" data-max="295">Anonymous Auth session</text>
-<text x="72" y="321" font-size="20" font-weight="400" fill="#334e60" data-max="295">Questions and feedback</text>
-<text x="72" y="351" font-size="20" font-weight="400" fill="#334e60" data-max="295">Resume review and edits</text>
-<text x="72" y="381" font-size="20" font-weight="400" fill="#334e60" data-max="295">Sources, matches and costs</text>
-<rect x="48" y="477" width="340" height="168" fill="#edf4ff" stroke="#b8ccda" rx="17"/>
-<text x="72" y="517" font-size="24" font-weight="700" fill="#152e43" data-max="295">Private upload</text>
-<text x="72" y="555" font-size="20" font-weight="400" fill="#334e60" data-max="295">PDF or DOCX with consent</text>
-<text x="72" y="585" font-size="20" font-weight="400" fill="#334e60" data-max="295">Direct upload to Storage</text>
-<text x="72" y="615" font-size="20" font-weight="400" fill="#334e60" data-max="295">Send object ID to server</text>
-<rect x="455" y="213" width="660" height="125" fill="#d8f6ed" stroke="#b8ccda" rx="17"/>
-<text x="479" y="253" font-size="24" font-weight="700" fill="#075344" data-max="615">Bounded agent</text>
-<text x="479" y="291" font-size="20" font-weight="400" fill="#334e60" data-max="615">Verify session and origin → acquire lease and budget</text>
-<text x="479" y="321" font-size="20" font-weight="400" fill="#334e60" data-max="615">Load private history → route intent → validate → persist</text>
-<rect x="455" y="380" width="310" height="265" fill="#fff" stroke="#b8ccda" rx="17"/>
-<text x="479" y="420" font-size="24" font-weight="700" fill="#152e43" data-max="265">Knowledge</text>
-<text x="479" y="458" font-size="20" font-weight="400" fill="#334e60" data-max="265">Versioned source sections</text>
-<text x="479" y="488" font-size="20" font-weight="400" fill="#334e60" data-max="265">Lexical retrieval</text>
-<text x="479" y="518" font-size="20" font-weight="400" fill="#334e60" data-max="265">Gemini selects evidence</text>
-<text x="479" y="548" font-size="20" font-weight="400" fill="#334e60" data-max="265">Check quotes and conflicts</text>
-<text x="479" y="578" font-size="20" font-weight="400" fill="#334e60" data-max="265">Cite or explain the gap</text>
-<rect x="795" y="380" width="320" height="265" fill="#fff" stroke="#b8ccda" rx="17"/>
-<text x="819" y="420" font-size="24" font-weight="700" fill="#152e43" data-max="275">Job discovery</text>
-<text x="819" y="458" font-size="20" font-weight="400" fill="#334e60" data-max="275">Parse → profile with spans</text>
-<text x="819" y="488" font-size="20" font-weight="400" fill="#334e60" data-max="275">Review → read-only search</text>
-<text x="819" y="518" font-size="20" font-weight="400" fill="#334e60" data-max="275">Normalize returned links</text>
-<text x="819" y="548" font-size="20" font-weight="400" fill="#334e60" data-max="275">Check requirements</text>
-<text x="819" y="578" font-size="20" font-weight="400" fill="#334e60" data-max="275">Rank locally by evidence</text>
-<text x="819" y="608" font-size="20" font-weight="400" fill="#334e60" data-max="275">Rerank on preference edits</text>
-<rect x="1180" y="213" width="370" height="185" fill="#fff5e6" stroke="#b8ccda" rx="17"/>
-<text x="1204" y="253" font-size="24" font-weight="700" fill="#152e43" data-max="325">Gemini API</text>
-<text x="1204" y="291" font-size="20" font-weight="400" fill="#334e60" data-max="325">Structured responses</text>
-<text x="1204" y="321" font-size="20" font-weight="400" fill="#334e60" data-max="325">Relevant text only</text>
-<text x="1204" y="351" font-size="20" font-weight="400" fill="#334e60" data-max="325">Record each attempt</text>
-<rect x="1180" y="445" width="370" height="200" fill="#fff5e6" stroke="#b8ccda" rx="17"/>
-<text x="1204" y="485" font-size="24" font-weight="700" fill="#152e43" data-max="325">Alumnx Jobs MCP</text>
-<text x="1204" y="523" font-size="20" font-weight="400" fill="#334e60" data-max="325">Server validates schema</text>
-<text x="1204" y="553" font-size="20" font-weight="400" fill="#334e60" data-max="325">search_jobs_by_resume</text>
-<text x="1204" y="583" font-size="20" font-weight="400" fill="#334e60" data-max="325">search_jobs_by_keyword</text>
-<text x="1204" y="613" font-size="20" font-weight="400" fill="#334e60" data-max="325">Only these two searches</text>
-<rect x="48" y="720" width="340" height="160" fill="#edf4ff" stroke="#b8ccda" rx="17"/>
-<text x="72" y="760" font-size="24" font-weight="700" fill="#152e43" data-max="295">Private Storage</text>
-<text x="72" y="798" font-size="20" font-weight="400" fill="#334e60" data-max="295">Owner path and policies</text>
-<text x="72" y="828" font-size="20" font-weight="400" fill="#334e60" data-max="295">Remove temporary file</text>
-<text x="72" y="858" font-size="20" font-weight="400" fill="#334e60" data-max="295">Recover orphan uploads</text>
-<rect x="455" y="720" width="660" height="160" fill="#d8f6ed" stroke="#b8ccda" rx="17"/>
-<text x="479" y="760" font-size="24" font-weight="700" fill="#075344" data-max="615">Supabase Postgres  /  Row Level Security</text>
-<text x="479" y="798" font-size="20" font-weight="400" fill="#334e60" data-max="615">Messages, preferences, evidence and job snapshots</text>
-<text x="479" y="828" font-size="20" font-weight="400" fill="#334e60" data-max="615">Versioned KB and policy  •  Run leases and rate limits</text>
-<text x="479" y="858" font-size="20" font-weight="400" fill="#334e60" data-max="615">Usage ledger  •  Human ratings  •  AI tone by turn</text>
-<rect x="1180" y="720" width="370" height="160" fill="#fff" stroke="#b8ccda" rx="17"/>
-<text x="1204" y="760" font-size="24" font-weight="700" fill="#152e43" data-max="325">Insights</text>
-<text x="1204" y="798" font-size="20" font-weight="400" fill="#334e60" data-max="325">Personal activity and costs</text>
-<text x="1204" y="828" font-size="20" font-weight="400" fill="#334e60" data-max="325">Allowlisted operator sees</text>
-<text x="1204" y="858" font-size="20" font-weight="400" fill="#334e60" data-max="325">redacted aggregates</text>
-<path d="M388 265H449" fill="none" stroke="#26796f" stroke-width="3" stroke-linejoin="round" marker-end="url(#end)"/>
-<path d="M1115 266H1174" fill="none" stroke="#26796f" stroke-width="3" stroke-linejoin="round" marker-end="url(#end)"/>
-<path d="M605 338V374" fill="none" stroke="#26796f" stroke-width="3" stroke-linejoin="round" marker-end="url(#end)"/>
-<path d="M950 338V374" fill="none" stroke="#26796f" stroke-width="3" stroke-linejoin="round" marker-end="url(#end)"/>
-<path d="M1115 530H1174" fill="none" stroke="#26796f" stroke-width="3" stroke-linejoin="round" marker-end="url(#end)"/>
-<path d="M220 645V714" fill="none" stroke="#26796f" stroke-width="3" stroke-linejoin="round" marker-end="url(#end)"/>
-<path d="M388 795H449" fill="none" stroke="#26796f" stroke-width="3" stroke-linejoin="round" marker-end="url(#end)"/>
-<path d="M606 645V714" fill="none" stroke="#26796f" stroke-width="3" stroke-linejoin="round" marker-end="url(#end)"/>
-<path d="M955 645V714" fill="none" stroke="#26796f" stroke-width="3" stroke-linejoin="round" marker-end="url(#end)"/>
-<path d="M1115 795H1174" fill="none" stroke="#26796f" stroke-width="3" stroke-linejoin="round" marker-end="url(#end)"/>
-<text x="49" y="929" font-size="20" font-weight="500" fill="#31495d" data-max="1500">Source policy     Program facts follow the primary KB. Challenge dates follow the participant guide. Conflicts stay visible.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="960" viewBox="0 0 1600 960" font-family="Arial, sans-serif" font-size="20" fill="#d0dbe6" role="img" aria-labelledby="title desc">
+<title id="title">Alumnx Compass architecture</title>
+<desc id="desc">The public UI runs retrieval, parsing, matching and storage locally in the browser. An independently activated server can connect to external providers.</desc>
+<rect width="1600" height="960" fill="#0e141b"/>
+<circle cx="88" cy="76" r="29" stroke="#72e6c2" stroke-width="3" fill="none"/>
+<path d="M70 94L82 70L106 58L94 82Z" fill="#72e6c2"/>
+<text x="144" y="90" font-size="43" font-weight="bold" fill="#f7fbff">Alumnx Compass</text>
+<text x="1534" y="84" text-anchor="end" fill="#a9bdcd">Independent portfolio prototype  /  Gaurav Singh</text>
+<rect x="55" y="143" width="1490" height="437" rx="24" stroke="#316858" fill="#101e22"/>
+<text x="88" y="195" font-size="23" font-weight="bold" fill="#72e6c2">01   /   PUBLIC DEMO</text>
+<text x="1510" y="195" text-anchor="end">Browser only   ·   No account, API keys or provider calls</text>
+<defs><marker id="tip" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L7 4L0 8Z" fill="#a1b3c4"/></marker></defs>
+<g stroke="#a1b3c4" stroke-width="2" fill="none" marker-end="url(#tip)">
+<path d="M373 390H426"/><path d="M722 390H746V309H779"/><path d="M722 390H746V479H779"/>
+<path d="M1140 309H1171V390H1196"/><path d="M1140 479H1171V390H1196"/>
+<path d="M390 780H451"/><path d="M794 780H856"/>
 </g>
+<g transform="translate(88 315)">
+  <rect width="285" height="150" rx="18" fill="#18222d" stroke="#394859"/>
+  <text x="23" y="44" data-max="246" font-size="25" font-weight="bold" fill="#72e6c2">Next.js UI</text>
+  <text x="23" y="86" data-max="247">Chat and document input</text>
+  <text x="23" y="119" data-max="247">Review before matching</text>
+ </g>
+<g transform="translate(433 315)">
+  <rect width="289" height="150" rx="18" fill="#18222d" stroke="#394859"/>
+  <text x="23" y="44" data-max="250" font-size="25" font-weight="bold" fill="#72e6c2">Demo controller</text>
+  <text x="23" y="86" data-max="251">Typed events and state</text>
+  <text x="23" y="119" data-max="251">Feedback and charts</text>
+ </g>
+<g transform="translate(786 234)">
+  <rect width="354" height="150" rx="18" fill="#18222d" stroke="#394859"/>
+  <text x="23" y="44" data-max="315" font-size="25" font-weight="bold" fill="#72e6c2">Handbook retrieval</text>
+  <text x="23" y="86" data-max="316">BM25 and heading boosts</text>
+  <text x="23" y="119" data-max="316">Exact passages and conflicts</text>
+ </g>
+<g transform="translate(786 404)">
+  <rect width="354" height="150" rx="18" fill="#18222d" stroke="#394859"/>
+  <text x="23" y="44" data-max="315" font-size="25" font-weight="bold" fill="#72e6c2">In-browser matching</text>
+  <text x="23" y="86" data-max="316">PDF.js and DOCX XML</text>
+  <text x="23" y="119" data-max="316">Evidence × 14 fictional jobs</text>
+ </g>
+<g transform="translate(1203 315)">
+  <rect width="307" height="150" rx="18" fill="#18222d" stroke="#394859"/>
+  <text x="23" y="44" data-max="268" font-size="25" font-weight="bold" fill="#72e6c2">IndexedDB</text>
+  <text x="23" y="86" data-max="269">Chats and opt-in evidence</text>
+  <text x="23" y="119" data-max="269">Session fallback on failure</text>
+ </g>
+<text x="88" y="525" fill="#a9bdcd">Raw files and full document text stay out of browser storage.</text>
+<rect x="55" y="616" width="1490" height="296" rx="24" stroke="#63567d" fill="#191927" stroke-dasharray="9 6"/>
+<text x="88" y="670" font-size="23" font-weight="bold" fill="#c4b3ff">02   /   OPTIONAL SELF-HOSTED INSTANCE</text>
+<text x="1510" y="670" text-anchor="end">Separate mode   ·   Explicit opt-in and validated settings</text>
+<g transform="translate(88 705)">
+  <rect width="302" height="150" rx="18" fill="#18222d" stroke="#394859"/>
+  <text x="23" y="44" data-max="263" font-size="25" font-weight="bold" fill="#c4b3ff">Integration UI</text>
+  <text x="23" y="86" data-max="264">Separate /live route</text>
+  <text x="23" y="119" data-max="264">Operator credentials</text>
+ </g>
+<g transform="translate(458 705)">
+  <rect width="336" height="150" rx="18" fill="#18222d" stroke="#394859"/>
+  <text x="23" y="44" data-max="297" font-size="25" font-weight="bold" fill="#c4b3ff">Next.js server</text>
+  <text x="23" y="86" data-max="298">Session and origin checks</text>
+  <text x="23" y="119" data-max="298">Request limits and ledger</text>
+ </g>
+<g transform="translate(863 705)">
+  <rect width="647" height="150" rx="18" fill="#18222d" stroke="#394859"/>
+  <text x="23" y="44" data-max="608" font-size="25" font-weight="bold" fill="#c4b3ff">External adapters</text>
+  <text x="23" y="86" data-max="609">Gemini generation   ·   Read-only Jobs MCP</text>
+  <text x="23" y="119" data-max="609">Supabase Auth, database and private storage</text>
+ </g>
 </svg>

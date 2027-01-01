@@ -1,3 +1,5 @@
+> **Historical archive** · This document records the former challenge workflow. Its deadlines, configuration steps, commands and release instructions are obsolete. Use the [portfolio README](../README.md) for the current product.
+
 # Recording script · 2 minutes 30 seconds
 
 Record only after deployed verification succeeds. Prepare the fictional PDF with `npm run fixtures`. Use an uncluttered browser window on the production domain, a fresh guest session and no developer console. Keep email, URLs containing credentials, terminal output and private contacts out of view. Use real interactions and acknowledge slow calls.

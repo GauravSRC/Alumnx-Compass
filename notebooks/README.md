@@ -1,5 +1,5 @@
 # Optional Kaggle evidence review
-The main submission needs no Kaggle run.
+Historical experiment only. The portfolio demo and verification workflow run without Kaggle.
 
 1. Import `notebooks/alumnx_compass_eval.ipynb`, enable Internet, select accelerator None and use Python 3. A public clone must be accessible.
 2. Paste the final SHA printed by `npm run handoff` into REPO_REF. Leave REPO_URL unchanged. Run all cells. The notebook fetches that commit, checks detached HEAD, installs tabulate with the notebook interpreter and reads fictional fixtures and `artifacts/public/offline.json`.

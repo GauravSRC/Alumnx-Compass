@@ -1,21 +1,25 @@
 # Engineering decisions
 
-## One bounded TypeScript workflow
+## Make the browser the owner of the demo
 
-Next.js keeps the UI, server handlers, validation contracts and score definitions in one repository. A small corpus fits a full-context comparison. Ten BM25-style passages are the initial operational default. No embeddings are required. Both retrieval modes still use source precedence, exact spans and the same answer schema. The answer is extractive. This reduces paraphrase risk but can return long passages or choose a true, irrelevant line. No cross-user answer cache is used.
+Public reviewers can try the complete product without supplying a document or creating a session on a server. A static alias keeps that experience available even on a separately configured instance. A typed server switch closes both integration API methods by default. The file-backed regression store is useful for repeatable local tests and is disabled on Vercel.
 
-The guide's launch and results dates override conflicting program material. Challenge-specific parsing detects the known December and January formats. It is not a general contradiction detector. The primary KB takes precedence for program facts. The imported version and policy need review whenever formats change.
+IndexedDB supports atomic replacement of one small, filtered workspace. It keeps deletion and migrations understandable. Serialization and chart recomputation scale with local history, so this design suits a small personal demo. Multiple tabs can conflict. Reloading the stale tab reads the other tab’s work. There is no account recovery or synchronization.
 
-## Matching
+## Keep answers inspectable
 
-Professional spans are classified as demonstrated, stated, adjacent, absent, contradicted or unknown. The evidence values are 1, 0.60, 0.25, 0 and 0, with unknown left out of the known total. A stated absence of evidence does not disqualify a person. Overlapping same-category month intervals count once. Only completed, explicitly bounded employment intervals contribute to the work duration. Stated minimum years without enough evidence remain unresolved.
+A curated, versioned handbook provides fictional examples without presenting old fees or schedules as current claims. Section scoring uses BM25 term saturation and length normalization with a heading bonus. Rules map supported questions to passage IDs. A maximum of four exact excerpts keeps the sources readable. Relevance is a lexical signal. The two known pairs of conflicting dates are deliberately exposed. The system cannot discover arbitrary contradictions or reliably classify every mixed query.
 
-Required evidence weighs 45, preferred evidence 15, task or role overlap 20, years 10 and confirmed preferences 10. Let W be total applicable weight, S the weighted sum of known values, U unknown weight. The interval is [S/W, (S+U)/W] and coverage is (W−U)/W. No known values yields an unscored result. Preferences are inapplicable until supplied. Missing requirements remain unknown. Hard conflicts sort last. Unresolved constraints or coverage below 0.60 enter the clarification group. Tie breakers are descending lower bound, descending coverage, original position and stable key. See [ranking configuration](../config/ranking.json). These are heuristics for candidate exploration. No hiring probabilities or employer decisions are produced.
+## Score the evidence
 
-The work-mode question simulates alternatives over the top three. A user can skip it or edit confirmed choices. Search history keeps the latest pool per conversation. Upload replacement, corrections and erasure clear derived listings and bookmarks. Refresh retains bookmarks only for surviving keys.
+[Versioned weights](../config/ranking.json) assign 45 points to required criteria, 15 to preferred criteria, 20 to the role, 10 to experience and 10 to preferences. Unused preferences leave the denominator. Demonstrated evidence scores 1, a statement 0.6 and adjacent task evidence 0.25. A missing or contradicted skill scores zero with a different explanation for each. An ambiguous degree can leave a whole component unknown.
 
-## Measurement and interface
+Let W be applicable weight, K known weight and S weighted points earned. Coverage is K/W. The interval runs from S/W to (S + W − K)/W. When K is zero the result is unknown. If every component is known, the UI prints the single value. These bounds describe scoring assumptions, never a probability of employment.
 
-Human feedback scopes to one reply. AI tone scopes to the prefix ending with the incoming user message. Worry about a career can coexist with a favorable rating. There is no combined satisfaction metric. Only genuine attempts contribute to usage. Local-only work adds zero new Gemini calls.
+An explicit incompatible constraint moves a listing to the last group. Missing constraints, insufficient evidenced months and coverage below 60% trigger clarification. Employment and internship months are kept separate and overlapping months count once within each category. A degree in progress cannot satisfy completion. The score has no prestige or demographic feature.
 
-The rail, native dialog, keyboard composer, drop zone, theme wipe, save feedback, progress, focus indicators and reduced-motion fallback support the main tasks. Decorative decoding, tilt, swipes, fan-outs, animated counters, hold gestures, carousels and music were omitted. Legacy DOC conversion, OCR, embeddings, cross-encoders, GPU experiments and automated curriculum-gap mapping are outside the demonstrated scope.
+The order within a group uses lower bound, coverage, original position and stable key. The public pool deduplicates by stable ID and preference changes never fetch a replacement. The role preference affects text similarity. Work mode and location affect compatibility, with remote geography handled conservatively.
+
+## Keep the optional architecture testable
+
+A separate gate retains authorized operator checks for live providers. The public gate runs deterministic evaluations, the two browser suites and local database and transport tests. A passing public release cannot certify external access.

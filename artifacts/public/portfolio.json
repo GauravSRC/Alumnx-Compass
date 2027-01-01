@@ -1,0 +1,48 @@
+{
+  "tested_code_sha": "3b390460c43ab619262c1b2b163f7fb7f3b351f9",
+  "tested_at": "2027-01-01T17:34:34.207Z",
+  "environment": "Local Windows, Node 22.14.0, npm 10.9.2, Chromium. Documentation and screenshots in progress during the run.",
+  "mode": "portfolio_demo",
+  "production_like_environment": {
+    "VERCEL": "1",
+    "APP_MODE": "live",
+    "COMPASS_ENABLE_LIVE": "false",
+    "private_credentials": "absent"
+  },
+  "commands": [
+    "npm ci --prefer-offline --no-audit",
+    "npm audit",
+    "npm run verify:portfolio"
+  ],
+  "checks": [
+    "format:check",
+    "lint",
+    "typecheck",
+    "test",
+    "build",
+    "test:e2e",
+    "test:fixture",
+    "eval:offline",
+    "tracked and browser asset scan"
+  ],
+  "passed": {
+    "unit_integration": 29,
+    "portfolio_browser": 15,
+    "fixture_browser": 7
+  },
+  "failed": 0,
+  "archived_kb": {
+    "exact_passed": 57,
+    "total": 70,
+    "lexical_inclusion": 60,
+    "expected": 61
+  },
+  "synthetic": {
+    "held_profiles": 6,
+    "ndcg5": {
+      "evidence": 0.9615821304959457,
+      "overlap": 0.57001871749165
+    }
+  },
+  "live_providers_tested": false
+}

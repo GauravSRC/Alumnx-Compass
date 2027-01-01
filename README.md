@@ -1,52 +1,93 @@
 # Alumnx Compass
 
-Gaurav Singh’s individual AI FDE Talent Hunt submission. A chat-first guide to Alumnx programs and career paths. See where an answer came from, check why a job matched, correct resume evidence and change preferences over the same results.
+**Trace a training answer to its source, then trace a job match to a line in your resume.** Compass runs both workflows in your browser with a fictional handbook and 14 illustrative jobs.
 
-**[Production URL](https://alumnx-compass.vercel.app) · [Architecture PDF](docs/ALUMNX_COMPASS_ARCHITECTURE.pdf) · [Setup](docs/MANUAL_ACTIONS.md) · [Evaluation](docs/EVALUATION.md) · [Status](PROJECT_STATUS.json)**
+[Live demo](https://alumnx-compass.vercel.app/) · [Source](https://github.com/GauravSRC/Alumnx-Compass) · [Engineering case study](docs/PORTFOLIO_CASE_STUDY.md) · [Release checks](docs/EVALUATION.md)
 
-The public deployment currently shows setup status. Gemini, private Alumnx MCP access and hosted Supabase are pending owner configuration. The production build was tested locally with fictional jobs, guest sessions and real PDF and DOCX files. No fixture data is silently substituted on Vercel.
+![Desktop Compass home with the fictional resume action and three handbook questions](docs/media/desktop.jpg)
+
+## Try in 60 seconds
+
+1. Open [Compass](https://alumnx-compass.vercel.app/demo) without signing in. Ask **How much does Studio cost?** followed by **What about the other track?**
+2. Ask **When does the next Studio cohort start?** Open **Sources & receipt** to see why Compass displays two conflicting dates.
+3. Choose **New chat → Try the demo**. Review the fictional PDF, remove any questionable fact and choose **Find matches**.
+4. Change **Work mode** to **Remote**. Open **Why this matched** to compare requirements with quoted resume lines. Save a listing or open **Insights** to see your local activity.
+
+On phones, the menu opens navigation. No personal resume, API key or service account is required.
+
+<p align="center">
+  <img src="docs/media/mobile.jpg" width="21%" alt="Mobile home with the sample resume and handbook controls">
+  <img src="docs/media/evidence.jpg" width="75%" alt="A job requirement linked to an exact PDF excerpt, including page and character offsets">
+</p>
+
+## What runs where
+
+| Capability | Public portfolio demo | Optional self-hosted integration |
+| --- | --- | --- |
+| Answers | Deterministic retrieval and exact quotations from 18 fictional Atlas sections | Versioned source ingestion and validated Gemini responses |
+| Documents | In-browser PDF worker and bounded DOCX XML extraction | Private uploads and server-side processing |
+| Jobs | 14 fictional listings, requirements matrix, reranking and bookmarks | Authorized read-only Jobs MCP adapters |
+| History | IndexedDB, optional evidence retention, temporary fallback | Supabase sessions and row-level security |
+| Feedback and usage | Local counts, uncertain tone heuristic, 0 model tokens and $0 actual API usage | Provider usage ledger and server analytics |
+| Availability | Anonymous and key-free | Requires credentials and separate validation |
+
+**Unsupported** · Applying or posting jobs, OCR, hiring predictions and guaranteed placement. The public demo never uses Gemini, real job feeds or cloud history.
+
+## Architecture
+
+![Public Next.js interface and browser controller feeding retrieval, local parsing, ranking and IndexedDB, with an isolated optional server below](docs/ALUMNX_COMPASS_ARCHITECTURE.png)
+
+[Architecture notes](docs/ARCHITECTURE.md) · [Vector diagram](docs/architecture.svg) · [PDF](docs/ALUMNX_COMPASS_ARCHITECTURE.pdf) · [Design decisions](docs/DECISIONS.md)
+
+- **Citations.** [Section scoring](lib/demo/knowledge.ts) combines BM25 and heading boosts. Intent rules narrow the results to supported sections. Answers expose up to four verbatim excerpts. Partial answers, missing support and known disagreements have separate states.
+- **Evidence.** [Document readers](lib/demo/documents.ts) extract PDF pages and Word paragraphs on demand. [Profile rules](lib/resumes/profile.ts) separate coursework, internships and employment. The review step lets the visitor correct the inputs.
+- **Matching.** [The ranker](lib/matching/rank.ts) separates explicit conflicts from missing evidence. It weighs required and preferred skills separately, checks degree and experience constraints, and reports coverage and an uncertainty interval. Preference changes keep the same pool and show prior ranks.
+- **Local ownership.** [Typed events](lib/demo/model.ts) drive conversations, feedback and charts. [IndexedDB transactions](lib/demo/storage.ts) filter sensitive fields before writing and protect against stale edits from another tab.
 
 ## Run locally
 
-Use Node 22.14.0 and npm 10.9.2 from the repository root. In a fresh clone, copy the example with the cross-platform command below. The exclusive copy protects existing settings. Skip it when .env.local already exists.
+Use **Node.js 22** (`.nvmrc` pins 22.14.0) and npm 10. The application uses Next.js App Router, React, TypeScript, PDF.js, fflate and IndexedDB.
 
 ```sh
-node -e "const fs=require('node:fs');fs.copyFileSync('.env.example','.env.local',fs.constants.COPYFILE_EXCL)"
+git clone https://github.com/GauravSRC/Alumnx-Compass.git
+cd Alumnx-Compass
 npm ci
-npm run fixtures
 npm run dev
 ```
 
-Visit [localhost:3000](http://localhost:3000). Click **Compare programs**, open the receipt, then ask “When are the Talent Hunt results announced?” Attach `artifacts/private/Fictional.pdf` or `Fictional.docx`. Review the highlighted facts, choose **Find matches**, then select **Remote** and inspect the new order. Rate a response and open **Insights**. Settings lets you erase a resume or conversation. Guests need this browser's session to reopen history.
+Open [localhost:3000](http://localhost:3000). The dev and build scripts generate the fictional documents and copy the local worker. No environment file is necessary. For production use `npm run build` followed by `npm run start`.
 
-## How it works
-
-![Architecture](docs/ALUMNX_COMPASS_ARCHITECTURE.png)
-
-A Next.js Node handler verifies the session, acquires a run lease and routes typed actions. Supabase holds private versioned KB sections, conversation aggregates and an attempt ledger. Gemini selects cited passages and labels professional text. The guide governs challenge logistics. Disagreements are visible. A read-only MCP client validates actual argument schemas and retrieves jobs. Rule-based scoring weighs requirement evidence and separates unknowns from direct conflicts. Personal analytics keep human ratings separate from the model's view of conversational tone.
-
-## Checks
-
-Stop the dev server before testing the production build.
+## Verification and scope
 
 ```sh
-npm run doctor
-npm run lint
-npm run typecheck
-npm test
-npm run build
-npm exec -- playwright install chromium
-npm run test:e2e
-npm run kb:sync -- --local
-npm run eval:offline
+npx playwright install chromium
+npm run verify:portfolio
 ```
 
-The local suite passed 14 contracts and 7 browser journeys. The strict deterministic KB comparison passed 57/70 cases for both methods. Lexical retrieval included the designated passage in 60/61 positive or partial cases. Six held fictional families produced nDCG@5 of 0.962 for the matcher versus 0.570 for overlap. These are synthetic checks with shared scenario structure. Gemini quality, true Jobs relevance, hosted isolation, real cost and live latency are unmeasured. See the [revision-specific report](artifacts/public/offline.json).
+| Check | Local evidence |
+| --- | --- |
+| [Unit](tests/unit) and [integration](tests/integration) | 29 passed |
+| [Public production browser suite](tests/e2e/portfolio.spec.ts) | 15 passed, including four widths, document failure paths, consent and isolation |
+| [Separate server fixture journeys](tests/e2e/journey.spec.ts) | 7 passed |
+| Historical source benchmark | 57/70 exact cases and 60/61 expected passages retrieved with lexical search |
+| Held fictional ranking benchmark | Mean nDCG@5 of 0.962 for evidence scoring and 0.570 for keyword overlap across six held profiles |
 
-## Deploy and operate
+The archived source benchmark requires the original private text exports. It measures a separate corpus from the public handbook. The small ranking benchmark uses synthetic profiles and authored labels. These measurements say nothing about real placement outcomes or provider quality.
 
-Follow [Manual actions](docs/MANUAL_ACTIONS.md) to apply [setup.sql](supabase/setup.sql), enable guests, fill settings, register sources and run the live probes. Use `npm run start` after a production build. Vercel needs the live settings at build time. The hosted release gate stays blocked without successful deployed verification.
+[Evidence and limits](docs/EVALUATION.md) · [Test map](docs/REQUIREMENTS_TRACEABILITY.md) · [CI runs](https://github.com/GauravSRC/Alumnx-Compass/actions/workflows/check.yml) · [Current health and revision](https://alumnx-compass.vercel.app/api/health)
 
-Use only fictional resumes or your own. The local mode stores ignored data on disk. Live mode uses private direct upload and sends relevant professional data to providers. Review [privacy and retention](docs/SECURITY_AND_PRIVACY.md) before testing. Scans, legacy DOC, cross-encoder ranking and hiring predictions are unsupported. A novel MCP schema may require adaptation.
+## Privacy
 
-[Decisions](docs/DECISIONS.md) · [Contract](docs/MCP_CONTRACT.md) · [Traceability](docs/REQUIREMENTS_TRACEABILITY.md) · [References and attribution](docs/REFERENCES.md) · [Timed demo](docs/DEMO_SCRIPT.md) · [Submission copy](docs/SUBMISSION_TEXT.md) · [Optional Kaggle](notebooks/README.md)
+Chats and ratings stay in this browser profile when storage works. Resume files and full document text are discarded after extraction. Saving evidence, matches and bookmarks across reloads requires explicit permission. Local records are unencrypted, can be evicted and do not sync across devices. Avoid sensitive details in questions. Export or reset from **About & privacy**. [Read the limits and deletion policy](docs/SECURITY_AND_PRIVACY.md).
+
+## Optional self-hosted live mode
+
+For a separate authorized installation, use `cp .env.example .env.local` and follow the [operator guide](docs/SELF_HOSTING.md). Live operation requires both opt-in flags and valid Gemini, MCP and Supabase settings. The public release has no verified live provider access. `/demo` remains available.
+
+## Background and attribution
+
+An earlier Alumnx engineering brief inspired the workflow. This independent portfolio prototype has no official affiliation, sponsorship or endorsement. Every public listing, training price and date is illustrative.
+
+[Source provenance and dependency notices](docs/REFERENCES.md) cover the original design material and libraries. Third-party materials retain their respective rights and licenses. No repository-wide license is granted here.
+
+Built by [Gaurav Singh](https://gauravsrc.netlify.app/) · [GitHub](https://github.com/GauravSRC)

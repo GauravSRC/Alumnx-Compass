@@ -1,38 +1,26 @@
-# Evidence and limits
+# Evaluation
 
-The [historical receipt](../artifacts/public/offline.json) was measured on clean revision `f6389e67531d7a8d993c4a1e7174a9d6563b7503`. It uses the 148 sections of the two official text exports and guide summaries, hash `7d0391b4c3bdea7a10d0cdef7cd74ddc6dcf311cccb6ba926253c08657ec63d9`. Run `npm run kb:sync -- --local` followed by `npm run eval:offline`. An absent or changed export is reported as not run for the frozen set. A new version needs reviewed source IDs and labels. CI uses no live secrets and can run the fictional benchmark alone.
+## Public release checks
 
-## Knowledge
+Use Node 22, `npm ci`, `npx playwright install chromium` and `npm run verify:portfolio`. On a fresh Linux host the browser may also need Playwright’s system packages. [CI](../.github/workflows/check.yml) installs them with `--with-deps`.
 
-Seventy scenarios were frozen before measurement. Each specifies source IDs, required strings, expected handling and forbidden claims independent of generation. Cases cover comparisons, follow-ups, missing facts, partial information, challenges, prompt injection, qualifiers and a few Hinglish questions. Labels are developer-authored, without independent annotation. Development errors informed fixes. Treat the held split as a diagnostic because all failure IDs were inspected.
+The command scans tracked files and browser assets, runs formatting, ESLint, TypeScript, Vitest and a production build, then runs two independent Playwright suites and the offline evaluation. The demo launch intentionally supplies `VERCEL=1`, stale `APP_MODE=live` and missing provider settings. A second server on another port runs the original local fixtures. The suite does not send real credentials.
 
-| Mode | Strict fact, source and type | Held | Expected section included | Execution failures |
-|---|---:|---:|---:|---:|
-| Full context, deterministic selection | 57/70 | 21/26 | 61/61 by construction | 0 |
-| Lexical top ten, deterministic selection | 57/70 | 21/26 | 60/61 | 0 |
+[Browser checks](../tests/e2e/portfolio.spec.ts) exercise source disagreement, partial and unsupported queries, real worker and Word extraction, edited evidence, reranking, privacy, accessibility and failure cases. They check for errors, unexpected requests and client-side configuration exposure. Contrast checks sample representative text in each theme. Testing Chromium at four widths cannot establish universal accessibility or compatibility.
 
-Both variants returned evidence on all 61 positive or partial cases. The nine others include a clarification. Exact quote checks passed for returned spans. Thirteen cases missed at least one strict requirement, including plan follow-ups, schedule details and curriculum questions. See row IDs in the receipt. Lexical selection and checking took approximately 0.93 ms p50 and 1.44 ms p95 in this specific local run. These exclude network and generation. A matching substring does not establish semantic support. The narrow forbidden-string check cannot establish the absence of all unsupported critical claims.
+`npm run verify:deployed -- --base-url https://alumnx-compass.vercel.app` checks two public health responses, requires the same commit on disk, origin/main and the server, and reruns the anonymous portfolio suite. For an unpushed preview add `--preview` and substitute its HTTPS origin. The [live integration gate](SELF_HOSTING.md) is separate.
 
-Live evaluation is **not run**. `npm run eval:live` uses the active frozen snapshot, the same Gemini model, prompt, temperature, output limit and failure accounting for each method. It can incur up to 280 attempts including repair across 140 case-method pairs. Review pricing before running. A checkpoint stores usage and progress under ignored local output. Manually review critical fees, guarantees, dates, unsupported parts, semantic support and relevance before submission. The full-context baseline includes every admissible primary and guide section. About is used separately to check disagreement.
+## Synthetic and historical fixtures
 
-## Job ranking
+The offline evaluation is separate from the public Atlas handbook. [Historical evidence](../artifacts/public/offline.json) retains the frozen measurement and failed cases. [Evaluation code](../scripts/eval.ts) computes the following from local fixtures.
 
-Twelve fictional role families each have ten candidate slots and one duplicate, six families per split. Cases use missing fields, uncertain degree status, overlapping employment, excluded coursework, wrong tasks, experience gaps and work-mode conflicts. Grades were frozen by slot before measurement. A directly supported, compatible role gets 3, a useful partial match 2, a stretch or unresolved match 1 and a mismatch 0. The scenarios share one construction template. Family counts are small, so even a narrow bootstrap interval has limited meaning. Corrections and unsafe links are tested separately.
+| Experiment | Result | Interpretation |
+| --- | --- | --- |
+| Archived source snapshot, full context | 57/70 exact cases, 61/61 expected sections included | Inclusion alone cannot establish a correct response |
+| Same snapshot, lexical retrieval | 57/70 exact cases, 60/61 expected sections included | Thirteen cases missed the exact rubric |
+| Held fictional profiles, evidence ranker | 0.962 mean nDCG@5, 0 preference violations | Six profiles with authored labels |
+| Same held profiles, keyword overlap | 0.570 mean nDCG@5, 6 preference violations | Same jobs and labels |
 
-| Held order, 6 families | nDCG@5 | Precision@3 | Hard conflicts in top three |
-|---|---:|---:|---:|
-| Fictional retrieval order | 0.286 | 0 | 6 |
-| Skill overlap | 0.570 | 0.333 | 6 |
-| Eligibility and evidence | 0.962 | 1.000 | 0 |
+The knowledge rubric checks response type, required facts and source inclusion. A missing archived export or changed hash produces an explicit unavailable KB result in a fresh clone. The frozen texts are excluded from Git. The public questions and their exact citations are tested independently with the included handbook. The synthetic ranking benchmark runs with no exports using six development and six held profiles against the earlier small fictional pool.
 
-All 120 fictional URLs matched the original strings, 157/157 cited profile spans matched and 12 duplicates were removed. nDCG uses gain 2^grade − 1 and log2(rank + 1) for ranks starting at one. Zero ideal gain is undefined. Precision uses grade ≥2 and denominator three, including missing slots. The receipt has reproducible 1,000-resample family intervals, candidate counts and undefined flags. Unjudged live pairs have no scores. A real comparison needs one fixed, completely judged portal pool and a separate test of search expansion. No inference about hiring, portal improvement, semantic correctness or the real labor market follows from these fixtures.
-
-## Optional same-pool portal comparison
-
-After live setup, run `npm run jobs:freeze` with the fictional profile. This runs the PDF, profile, portal and task pipeline. Only the original resume search pool is compared. The report counts extra unique keyword candidates separately. It cannot measure market-wide recall. Keep the ignored files private. Open `artifacts/private/FINGERPRINT.grades.json`, read the fictional resume generated by `npm run fixtures` and grade each listing from 0 to 3 before inspecting any rankings. Replace FINGERPRINT with the value printed by the freeze command. Keep uncertain labels null.
-
-Run `npm run jobs:judge -- --pool FINGERPRINT`. The tool checks the frozen snapshot hash, rejects missing or duplicate keys and reports judgment coverage. It computes the three orders' metrics only on a completely judged pool. Inspect the private .pool.json afterwards for the evidence and URL audit. Never publish that snapshot.
-
-## Verification
-
-Use `npm test` for local contracts including PGlite with emulated auth and storage schemas, the SDK mocks and actual parsers. Run `npm run build` before `npm run test:e2e`. The suite starts the production server and tests both files, evidence, corrections, preferences, ratings, history, isolation, deletion and four widths. The separate hosted RLS, provider probes and deployed browser checks require real credentials. `npm run verify:release` fails closed without those checks. Ignored receipts describe the precise code under test. The optional notebook checks the shared metric example and reanalyzes the historical report.
+These numbers describe controlled inputs. The repeated profile patterns, tiny held set and subjective labels limit their value as estimates. They measure neither job search quality on a live portal nor outcomes for actual visitors. Live Gemini, MCP and hosted Supabase calls have no measured result for this release. No paid evaluations or Kaggle run are required.

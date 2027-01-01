@@ -1,3 +1,5 @@
+> **Historical archive** · This document records the former challenge workflow. Its deadlines, configuration steps, commands and release instructions are obsolete. Use the [portfolio README](../README.md) for the current product.
+
 # Owner submission copy
 
 **Project** — Alumnx Compass, Gaurav Singh, individual submission.
