@@ -69,13 +69,15 @@ export function Sheet({
 export function Review({
   p,
   remember,
+  canStore,
   onMatch,
 }: {
   p: Profile;
   remember: boolean;
+  canStore: boolean;
   onMatch: (p: Profile, save: boolean) => void;
 }) {
-  const [keep, setKeep] = useState(remember),
+  const [keep, setKeep] = useState(canStore && remember),
     [remove, setRemove] = useState<string[]>([]),
     [add, setAdd] = useState(""),
     [error, setError] = useState("");
@@ -129,13 +131,16 @@ export function Review({
       <label className="fact">
         <input
           checked={keep}
+          disabled={!canStore}
           type="checkbox"
           onChange={(e) => setKeep(e.target.checked)}
         />
         <span>
           Remember evidence, matches and saves in this browser
           <small>
-            Optional. Unencrypted. When off, this resume disappears on reload.
+            {canStore
+              ? "Optional. Unencrypted. When off, this resume disappears on reload."
+              : "Storage unavailable. Resume evidence stays in this session."}
           </small>
         </span>
       </label>
@@ -471,8 +476,10 @@ export function Insights({
     <>
       <h1>Insights</h1>
       <p>
-        Activity in this browser · {d.questions} questions across{" "}
-        {state.chats.length} conversations
+        Activity in this browser · {d.questions}{" "}
+        {d.questions === 1 ? "question" : "questions"} across{" "}
+        {state.chats.length}{" "}
+        {state.chats.length === 1 ? "conversation" : "conversations"}
       </p>
       {!d.questions && (
         <p>Ask a question in Chat to start tracking your activity.</p>
@@ -489,7 +496,10 @@ export function Insights({
           "Human feedback",
           d.human,
           d.ratings,
-          d.ratings + " of " + d.questions + " replies rated",
+          d.ratings +
+            " of " +
+            d.questions +
+            (d.questions === 1 ? " reply rated" : " replies rated"),
         )}
         {bars(
           "Rule-based tone heuristic",
@@ -512,7 +522,10 @@ export function Insights({
           onClick={() => open(c.id)}
         >
           <span>{c.title}</span>
-          <small>{c.turns.length} questions · 0 tokens · $0</small>
+          <small>
+            {c.turns.length} {c.turns.length === 1 ? "question" : "questions"} ·
+            0 tokens · $0
+          </small>
         </button>
       ))}
     </>

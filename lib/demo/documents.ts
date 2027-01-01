@@ -29,7 +29,11 @@ async function pdf(bytes: Uint8Array): Promise<Part[]> {
       !/\/(Encrypt|JavaScript|EmbeddedFile|Launch)\b/i.test(source),
     "Use an unlocked, standard PDF.",
   );
-  const engine = await import("pdfjs-dist");
+  // Load the matching browser ESM directly. Webpack's dev wrapper breaks PDF.js exports.
+  const moduleURL = "/local/pdf.min.mjs";
+  const engine: typeof import("pdfjs-dist") = await import(
+    /* webpackIgnore: true */ moduleURL
+  );
   engine.GlobalWorkerOptions.workerSrc = "/local/pdf.worker.min.mjs";
   const task = engine.getDocument({
     data: bytes,

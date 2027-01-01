@@ -212,6 +212,7 @@ async function main(): Promise<unknown> {
         "build",
         "test:e2e",
         "test:fixture",
+        "test:dev",
         "eval:offline",
       ])
         run(step, env);

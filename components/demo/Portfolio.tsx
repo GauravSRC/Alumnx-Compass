@@ -342,7 +342,7 @@ export default function Portfolio() {
                 ) : view !== "Chat" ? (
                   result ? (
                     <Jobs
-                      result={result}
+                      result={failed ? { ...result, remember: false } : result}
                       review={() =>
                         sheet({
                           name: "Review evidence",
@@ -603,6 +603,7 @@ export default function Portfolio() {
             <Review
               p={panel.p}
               remember={panel.remember}
+              canStore={storage === "Browser history" && !failed}
               onMatch={(profile, remember) => {
                 dispatch({
                   type: "match",

@@ -50,6 +50,7 @@
     "test": "vitest run tests/unit tests/integration",
     "test:e2e": "playwright test",
     "test:fixture": "playwright test",
+    "test:dev": "playwright test --grep \"sample PDF worker\"",
     "format:check": "prettier --check app components lib scripts tests data/demo next.config.ts playwright.config.ts package.json",
     "test:rls": "tsx scripts/cli.ts test:rls",
     "doctor": "tsx scripts/cli.ts doctor",

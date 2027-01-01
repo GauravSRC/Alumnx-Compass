@@ -6,6 +6,10 @@ async function main() {
   await mkdir("public/local", { recursive: true });
   await Promise.all([
     copyFile(
+      "node_modules/pdfjs-dist/build/pdf.min.mjs",
+      "public/local/pdf.min.mjs",
+    ),
+    copyFile(
       "node_modules/pdfjs-dist/build/pdf.worker.min.mjs",
       "public/local/pdf.worker.min.mjs",
     ),

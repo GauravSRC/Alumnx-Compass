@@ -203,7 +203,7 @@ for (const width of [360, 390, 768, 1440])
       await expect(page.locator(".citation")).toHaveCount(4);
       await button(page, "Happy").click();
       await nav(page, "Insights");
-      await expect(page.locator("main")).toContainText("1 of 1 replies rated");
+      await expect(page.locator("main")).toContainText("1 of 1 reply rated");
       await expect(page.locator("main")).toContainText(
         "0 tokens · $0.00 API usage",
       );

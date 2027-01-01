@@ -1,6 +1,7 @@
 import { defineConfig } from "@playwright/test";
 const integration = process.env.npm_lifecycle_event === "test:fixture";
-const port = integration ? 3192 : 3191;
+const dev = process.env.npm_lifecycle_event === "test:dev";
+const port = dev ? 3193 : integration ? 3192 : 3191;
 const baseURL = process.env.CHECK_URL || "http://localhost:" + port;
 export default defineConfig({
   testDir: "tests/e2e",
@@ -13,12 +14,16 @@ export default defineConfig({
   webServer: process.env.CHECK_URL
     ? undefined
     : {
-        command: "npm run start -- --port " + port,
+        command: "npm run " + (dev ? "dev" : "start") + " -- --port " + port,
         url: baseURL,
         reuseExistingServer: false,
         env: {
-          APP_MODE: integration ? "fixture_test" : "live",
-          VERCEL: integration ? "" : "1",
+          APP_MODE: dev
+            ? "portfolio_demo"
+            : integration
+              ? "fixture_test"
+              : "live",
+          VERCEL: dev || integration ? "" : "1",
           APP_BASE_URL: baseURL,
           GEMINI_API_KEY: "",
           COMPASS_ENABLE_LIVE: "false",
