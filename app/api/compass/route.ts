@@ -1,3 +1,4 @@
+import { mode } from "@/lib/mode";
 import { z } from "zod";
 import { action, index } from "@/lib/agent/state";
 import { origin, assertOk, publicError, Problem } from "@/lib/config";
@@ -16,6 +17,11 @@ function fail(e: unknown) {
   );
 }
 export async function GET(req: Request) {
+  if (mode() === "portfolio_demo")
+    return Response.json(
+      { error: "Server integrations disabled." },
+      { status: 404 },
+    );
   try {
     const s = await session(req);
     const p = new URL(req.url).searchParams;
@@ -61,6 +67,11 @@ export async function GET(req: Request) {
   }
 }
 export async function POST(req: Request) {
+  if (mode() === "portfolio_demo")
+    return Response.json(
+      { error: "Server integrations disabled." },
+      { status: 404 },
+    );
   try {
     origin(req);
     const s = await session(req);

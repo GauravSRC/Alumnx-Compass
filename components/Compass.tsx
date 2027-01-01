@@ -147,7 +147,7 @@ export default function Compass() {
     composer = useRef<HTMLTextAreaElement>(null),
     thread = useRef<HTMLDivElement>(null),
     retry = useRef<(() => void) | null>(null);
-  const fixture = mode === "fixture";
+  const fixture = mode === "fixture_test";
   const request = useCallback(
     async (path = "", body?: FormData | object, signal?: AbortSignal) => {
       const token = (await api.current?.auth.getSession())?.data.session
@@ -456,10 +456,9 @@ export default function Compass() {
         {!history.length && <small>Your conversations will appear here.</small>}
       </div>
       <div className="foot">
-        <div className="avatar">GS</div>
         <div>
-          <b>Gaurav Singh</b>
-          <small>Talent Hunt submission</small>
+          <b>Independent portfolio prototype</b>
+          <small>Built by Gaurav Singh</small>
         </div>
       </div>
     </>
@@ -552,7 +551,7 @@ export default function Compass() {
                     View architecture <ArrowUpRight />
                   </a>
                 </div>
-                <small>Talent Hunt submission by Gaurav Singh</small>
+                <a href="/demo">Try the demo</a>
               </>
             )}
           </div>

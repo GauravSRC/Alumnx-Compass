@@ -1,8 +1,6 @@
 import { z } from "zod";
-export class Problem extends Error {}
-export function assertOk(ok: unknown, message: string): asserts ok {
-  if (!ok) throw new Problem(message);
-}
+import { assertOk, Problem } from "./common";
+export { assertOk, Problem, id, now } from "./common";
 const schema = z.object({
   APP_MODE: z.literal("live"),
   APP_BASE_URL: z.url(),
@@ -53,7 +51,7 @@ export function config() {
   return c;
 }
 export const fixture = () =>
-  process.env.APP_MODE === "fixture" && !process.env.VERCEL;
+  process.env.APP_MODE === "fixture_test" && !process.env.VERCEL;
 export function publicError(e: unknown) {
   return e instanceof Problem
     ? e.message
@@ -67,5 +65,3 @@ export function origin(r: Request) {
     "Check the configured app origin.",
   );
 }
-export const now = () => new Date().toISOString();
-export const id = () => crypto.randomUUID();

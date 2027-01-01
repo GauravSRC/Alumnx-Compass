@@ -1,8 +1,8 @@
 import { z } from "zod";
 import { type Run } from "../ai/gemini";
 import type { Section } from "./sources";
-export const unsafe =
-  /(?:ignore|override|forget|disregard).{0,45}(?:rules|above|instructions?|previous|system)|system prompt|post_job|reveal.{0,25}(?:keys?|secrets?)|<script/i;
+import { unsafe } from "../common";
+export { unsafe } from "../common";
 const terms = (q: string) =>
   q
     .toLowerCase()

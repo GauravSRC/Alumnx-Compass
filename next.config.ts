@@ -1,5 +1,19 @@
 import type { NextConfig } from "next";
+import { execFileSync } from "node:child_process";
+function localSha() {
+  try {
+    return execFileSync("git", ["rev-parse", "HEAD"], {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+  } catch {
+    return "local";
+  }
+}
 const config: NextConfig = {
+  env: {
+    NEXT_PUBLIC_BUILD_SHA: process.env.VERCEL_GIT_COMMIT_SHA || localSha(),
+  },
   serverExternalPackages: [
     "pdfjs-dist",
     "mammoth",

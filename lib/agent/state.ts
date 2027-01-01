@@ -4,7 +4,7 @@ import type { Answer } from "../kb/answer";
 import type { Profile } from "../resumes/profile";
 import type { Step } from "../ai/gemini";
 import type { Usage } from "../ai/usage";
-import { now } from "../config";
+import { now } from "../common";
 export const ratings = ["Happy", "Neutral", "Not happy"] as const;
 export const categories = [
   "Programs",

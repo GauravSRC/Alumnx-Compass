@@ -1,7 +1,6 @@
 import { z } from "zod";
 import type { parse, Part } from "./parse";
-import { id, now, assertOk } from "../config";
-import { unsafe } from "../kb/answer";
+import { id, now, assertOk, unsafe } from "../common";
 import type { Run } from "../ai/gemini";
 const dictionary: Record<string, string[]> = {
   JavaScript: ["js"],
@@ -127,7 +126,7 @@ function lines(parts: Part[], digest: string) {
     );
 }
 export async function extract(
-  run: Run,
+  run: Run | null,
   doc: Document,
   offline: boolean,
 ): Promise<Profile> {
@@ -185,6 +184,7 @@ export async function extract(
     if (/^location:/i.test(s)) add(i, "location", s);
   });
   if (!offline) {
+    assertOk(run, "Live profile extraction requires a server run.");
     const input = rows
       .map((r, index) => ({ index, line: r.quote }))
       .filter((r) => r.index > 0 || skills(r.line).length > 0)
