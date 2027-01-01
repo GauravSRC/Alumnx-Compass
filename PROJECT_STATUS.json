@@ -2,9 +2,15 @@
   "repository": "https://github.com/GauravSRC/Alumnx-Compass",
   "deployment": "https://alumnx-compass.vercel.app",
   "mode": "portfolio_demo",
-  "public_verification": "pending",
+  "public_verification": "verified",
   "local_verification": "artifacts/public/portfolio.json",
-  "live_integrations": "Disabled and unverified",
+  "live_integrations": "Disabled. No hosted provider credentials used or tested.",
   "fixture_test": "Local only",
-  "architecture": "docs/ARCHITECTURE.md"
+  "architecture": "docs/ARCHITECTURE.md",
+  "updated_at": "2027-01-01T17:50:59.239Z",
+  "measured_revision": "64fdf693d8f675ca1f04894f0bda94458cf24d69",
+  "verified_deployment": "dpl_FCwyVahYkcRkcaWxmVmopMQ2xxqi",
+  "ci": "https://github.com/GauravSRC/Alumnx-Compass/actions/runs/53175779502",
+  "automatic_deployment": "GitHub main connected to the existing Vercel project",
+  "current_health": "https://alumnx-compass.vercel.app/api/health"
 }

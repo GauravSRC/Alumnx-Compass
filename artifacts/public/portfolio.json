@@ -1,7 +1,7 @@
 {
-  "tested_code_sha": "3b390460c43ab619262c1b2b163f7fb7f3b351f9",
-  "tested_at": "2027-01-01T17:34:34.207Z",
-  "environment": "Local Windows, Node 22.14.0, npm 10.9.2, Chromium. Documentation and screenshots in progress during the run.",
+  "tested_code_sha": "64fdf693d8f675ca1f04894f0bda94458cf24d69",
+  "tested_at": "2027-01-01T17:50:59.239Z",
+  "environment": "Windows, Node 22.14.0, npm 10.9.2, Chromium. Clean application revision.",
   "mode": "portfolio_demo",
   "production_like_environment": {
     "VERCEL": "1",
@@ -11,8 +11,10 @@
   },
   "commands": [
     "npm ci --prefer-offline --no-audit",
-    "npm audit",
-    "npm run verify:portfolio"
+    "npm audit --audit-level=low",
+    "npm run verify:portfolio",
+    "npm run verify:deployed -- --base-url https://alumnx-compass-oolwn3bps-gauravsrcs-projects.vercel.app --preview",
+    "npm run verify:deployed -- --base-url https://alumnx-compass.vercel.app"
   ],
   "checks": [
     "format:check",
@@ -23,12 +25,14 @@
     "test:e2e",
     "test:fixture",
     "eval:offline",
-    "tracked and browser asset scan"
+    "tracked and browser asset scan",
+    "test:dev"
   ],
   "passed": {
     "unit_integration": 29,
     "portfolio_browser": 15,
-    "fixture_browser": 7
+    "fixture_browser": 7,
+    "dev_pdf": 1
   },
   "failed": 0,
   "archived_kb": {
@@ -44,5 +48,38 @@
       "overlap": 0.57001871749165
     }
   },
-  "live_providers_tested": false
+  "live_providers_tested": false,
+  "ci": "https://github.com/GauravSRC/Alumnx-Compass/actions/runs/53175779502",
+  "anonymous_verification": {
+    "preview": {
+      "id": "dpl_2hPDaoQpi1ueHszmQUyUTujsVm1v",
+      "passed": 15,
+      "failed": 0,
+      "protection_restored": true
+    },
+    "production": {
+      "id": "dpl_FCwyVahYkcRkcaWxmVmopMQ2xxqi",
+      "origin": "https://alumnx-compass.vercel.app",
+      "passed": 15,
+      "failed": 0,
+      "health": {
+        "sha": "64fdf693d8f675ca1f04894f0bda94458cf24d69",
+        "mode": "portfolio_demo",
+        "ready": true,
+        "storage": "browser",
+        "externalProviders": false,
+        "demoData": true
+      }
+    },
+    "provider_calls": 0
+  },
+  "notes": "The frozen evidence predates this documentation commit. Compare the current health SHA to origin/main for the latest deployment.",
+  "local_finished_at": "2027-01-01T17:44:12.260Z",
+  "preview_finished_at": "2027-01-01T17:48:23.791Z",
+  "reruns": "One preview navigation stayed on the loading state. The diagnostic and standard reruns both passed 15/15. Five additional consecutive mobile PDF trials passed on both the preview and canonical site.",
+  "known_limitations": [
+    "13/70 exact checks missed in the historical KB evaluation",
+    "No live provider measurements",
+    "Synthetic rankings on six held profiles"
+  ]
 }

@@ -2,7 +2,7 @@
 
 **Trace a training answer to its source, then trace a job match to a line in your resume.** Compass runs both workflows in your browser with a fictional handbook and 14 illustrative jobs.
 
-[Live demo](https://alumnx-compass.vercel.app/) · [Source](https://github.com/GauravSRC/Alumnx-Compass) · [Engineering case study](docs/PORTFOLIO_CASE_STUDY.md) · [Release checks](docs/EVALUATION.md)
+[Live demo](https://alumnx-compass.vercel.app/) · [Source](https://github.com/GauravSRC/Alumnx-Compass) · [Engineering case study](docs/PORTFOLIO_CASE_STUDY.md) · [Verified release](artifacts/public/portfolio.json)
 
 ![Desktop Compass home with the fictional resume action and three handbook questions](docs/media/desktop.jpg)
 
@@ -68,9 +68,12 @@ npm run verify:portfolio
 | --- | --- |
 | [Unit](tests/unit) and [integration](tests/integration) | 29 passed |
 | [Public production browser suite](tests/e2e/portfolio.spec.ts) | 15 passed, including four widths, document failure paths, consent and isolation |
+| Development PDF regression | 1 passed |
 | [Separate server fixture journeys](tests/e2e/journey.spec.ts) | 7 passed |
 | Historical source benchmark | 57/70 exact cases and 60/61 expected passages retrieved with lexical search |
 | Held fictional ranking benchmark | Mean nDCG@5 of 0.962 for evidence scoring and 0.570 for keyword overlap across six held profiles |
+
+[Anonymous preview and production runs](artifacts/public/portfolio.json) each passed all 15 portfolio journeys on the recorded application revision.
 
 The archived source benchmark requires the original private text exports. It measures a separate corpus from the public handbook. The small ranking benchmark uses synthetic profiles and authored labels. These measurements say nothing about real placement outcomes or provider quality.
 
