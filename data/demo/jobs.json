@@ -1,0 +1,114 @@
+[
+  {
+    "id": "atlas-1",
+    "title": "Software Engineer",
+    "company": "Kitewell",
+    "mode": "Onsite",
+    "location": "Hyderabad",
+    "description": "Required: React, JavaScript and PostgreSQL. Preferred: TypeScript. 2 years of professional experience."
+  },
+  {
+    "id": "atlas-2",
+    "title": "Python Engineer",
+    "company": "Fernworks",
+    "mode": "Remote",
+    "location": "India",
+    "description": "Required: Python and PostgreSQL. Preferred: Docker. 2 years of professional experience."
+  },
+  {
+    "id": "atlas-3",
+    "title": "Frontend Developer",
+    "company": "Paper Coast",
+    "mode": "Hybrid",
+    "location": "Bengaluru",
+    "description": "Required: JavaScript and React. Preferred: CSS. 1 year experience."
+  },
+  {
+    "id": "atlas-4",
+    "title": "AI Developer",
+    "company": "Lumen Grove",
+    "mode": "Remote",
+    "location": "India",
+    "description": "Required: Python and RAG. Preferred: LLM and MCP. 1 year experience."
+  },
+  {
+    "id": "atlas-5",
+    "title": "Data Analyst",
+    "company": "Grain Studio",
+    "mode": "Onsite",
+    "location": "Pune",
+    "description": "Required: SQL and Python. Preferred: Tableau. 1 year experience."
+  },
+  {
+    "id": "atlas-6",
+    "title": "Backend Engineer",
+    "company": "Fieldglass Labs",
+    "mode": "Hybrid",
+    "location": "Hyderabad",
+    "description": "Required: Python, SQL and FastAPI. Preferred: Docker. 3 years experience."
+  },
+  {
+    "id": "atlas-7",
+    "title": "Java Engineer",
+    "company": "Hazel Forge",
+    "mode": "Onsite",
+    "location": "Bengaluru",
+    "description": "Required: Java and Spring. Preferred: PostgreSQL. 3 years experience."
+  },
+  {
+    "id": "atlas-8",
+    "title": "Cloud Engineer",
+    "company": "Daybreak Tools",
+    "mode": "Remote",
+    "location": "",
+    "description": "Required: AWS and Kubernetes. Preferred: Docker. 2 years experience."
+  },
+  {
+    "id": "atlas-9",
+    "title": "Senior Software Engineer",
+    "company": "Mint Harbor",
+    "mode": "Hybrid",
+    "location": "Pune",
+    "description": "Required: TypeScript and PostgreSQL. Preferred: React. 6 years experience. B.Tech required."
+  },
+  {
+    "id": "atlas-10",
+    "title": "Product Designer",
+    "company": "Coral Kite",
+    "mode": "Onsite",
+    "location": "Hyderabad",
+    "description": "Required: Figma. Preferred: CSS and HTML."
+  },
+  {
+    "id": "atlas-11",
+    "title": "Data Engineer",
+    "company": "Lakewest",
+    "mode": "",
+    "location": "Bengaluru",
+    "description": "Required: Python and Spark. Preferred: SQL. B.Tech required."
+  },
+  {
+    "id": "atlas-12",
+    "title": "ML Intern",
+    "company": "Beacon Vale",
+    "mode": "Hybrid",
+    "location": "Pune",
+    "description": "Required: Python and PyTorch. Preferred: Pandas. Internship."
+  },
+  {
+    "id": "atlas-13",
+    "title": "Research Assistant",
+    "company": "Sunset Signal",
+    "mode": "",
+    "location": "",
+    "description": "Details pending."
+  },
+  {
+    "id": "atlas-14",
+    "title": "API Developer",
+    "company": "Acorn Trail",
+    "mode": "Remote",
+    "location": "India",
+    "description": "Required: JavaScript and Node.js. Preferred: SQL. 1 year experience."
+  }
+]

@@ -1,0 +1,24 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #0b121a;
+  color: #f4f9fc;
+  font:
+    16px/1.55 "Segoe UI",
+    system-ui,
+    sans-serif;
+}
+.fallback {
+  margin: 15vh auto;
+  padding: 2rem;
+  max-width: 40rem;
+}
+.fallback a,
+.fallback button {
+  color: #74ecd2;
+  background: none;
+  font: inherit;
+  margin-right: 2rem;
+}
